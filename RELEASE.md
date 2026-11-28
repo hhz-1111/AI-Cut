@@ -1,5 +1,23 @@
 # 发版流程
 
+## 0. 日常更新（每次改代码都走这条）
+
+```powershell
+git switch main
+git pull --ff-only
+git switch -c feat/<短名>        # 修 Bug 用 fix/<短名>
+
+# 改代码 + 补测试
+.\scripts\check.ps1
+git add <本次改动的文件>
+git commit -m "feat(<scope>): <一句话>"
+git push -u origin feat/<短名>
+# 在 GitHub 开 PR，CI 通过、review 后合并到 main
+```
+
+合并后 `main` 就是可发布代码。准备发版时再走下面的版本号/标签流程。
+**不要**在 `main` 上直接改代码，**不要**把内部仓库的完整历史强推到本仓库。
+
 ## 1. 版本号
 
 语义化版本 `MAJOR.MINOR.PATCH`：
