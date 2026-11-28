@@ -1,22 +1,31 @@
 # 发版流程
 
-## 0. 日常更新（每次改代码都走这条）
+## 0. 日常更新（本地先测，通过再同步）
 
 ```powershell
-git switch main
-git pull --ff-only
-git switch -c feat/<短名>        # 修 Bug 用 fix/<短名>
-
-# 改代码 + 补测试
+# ① 本地完整项目：改代码 + 本地验收
+git switch -c feat/<短名>
+# 改代码、补测试
 .\scripts\check.ps1
-git add <本次改动的文件>
+.\.venv\Scripts\python.exe -m pytest -m render -q     # 改渲染/导出时
+# 真实浏览器/抽帧/出片验收（按改动范围）
+
+# ② 本地全部通过后，把源码/测试/文档/公开素材同步到发布仓库
+#    不要同步 workspace/、.scratch/、config/app.json、config/style.json、
+#    assets/fonts/HelloFont/、assets/overlays/、内部计划/审计/截图
+
+# ③ 发布仓库：再跑一次检查和构建
+npm --prefix apps/web ci
+.\scripts\check.ps1
+
+git add <本次同步的文件>
 git commit -m "feat(<scope>): <一句话>"
 git push -u origin feat/<短名>
 # 在 GitHub 开 PR，CI 通过、review 后合并到 main
 ```
 
 合并后 `main` 就是可发布代码。准备发版时再走下面的版本号/标签流程。
-**不要**在 `main` 上直接改代码，**不要**把内部仓库的完整历史强推到本仓库。
+**本地测试不通过不推送**；不要把本地完整历史强推到发布仓库。
 
 ## 1. 版本号
 
@@ -139,4 +148,5 @@ git push origin main v0.2.1
 - 没有内部计划/审计/设计截图/用户数据
 - `config/projects.json` 是示例分类，没有真实客户/老师姓名
 
-如果从内部开发仓库同步，先运行 `scripts/check.ps1`，再按本流程提交；不要把内部仓库的完整历史强推到本仓库。
+如果从本地完整项目同步，先跑本地 `scripts/check.ps1` 和真实验收，通过后再同步；
+不要把本地完整历史强推到本仓库。

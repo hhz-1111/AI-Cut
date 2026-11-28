@@ -63,14 +63,16 @@
 ## 五、前端约定
 
 - 复用现有体系：`styles/tokens.css` + `base.css` + `ui.css` + 页面 CSS；不引 Tailwind/CSS Modules/UI 库/新状态库。
-- 基准件：`.btn`、`ui/Modal`、`ui/Spinner`、`ui/EmptyState`、`ui/Icon`、`lib/toast` + `ui/ToastHost`、`useEscapeKey`。
+- 基准件：`.btn`、`ui/Modal`、`ui/Spinner`、`ui/EmptyState`、`ui/Icon`、`ui/ErrorBoundary`、
+  `lib/toast` + `ui/ToastHost`、`useEscapeKey`。
 - 新交互先补/复用基准件，不写第二套。
-- 深色编辑器弹窗用 `ed-`/`mp-` 作用域；通用浅色弹窗用 `ui/Modal`，不要混用配色。
+- `ed-` 是深色编辑器作用域；`mp-` 是素材选择器的深色遮罩 + 浅色面板；通用浅色小确认框用 `ui/Modal`。
 - 禁止 `!important`；静态样式不入行内 `style`；class 按页面/组件前缀。
 - 详细规范见 `docs/UI_STANDARD.md`。
 
 ## 六、验证与提交
 
+- **本地完整项目先测，通过后才同步 Git 发布仓库**；本地不通过不推送。
 - 提交前跑 `.\scripts\check.ps1`（pytest not render + tsc + build）。
 - 改渲染/帧号/导出：必须抽帧对比或检查 render plan；不能只看单测。
 - 改 UI：必须在真实浏览器点关键路径和回退路径，附截图/录屏。
