@@ -1,6 +1,7 @@
 # Cut 前端
 
-React 19 + Vite + TypeScript。页面、用法、限制见 [`../../docs/UI.md`](../../docs/UI.md)。
+React 19 + Vite + TypeScript。UI 规范见 [`../../docs/UI_STANDARD.md`](../../docs/UI_STANDARD.md)，
+时间轴/区间见 [`../../docs/TIMELINE.md`](../../docs/TIMELINE.md)。
 
 ## 开发
 
@@ -19,7 +20,7 @@ npm run dev     # http://127.0.0.1:5173，/api 代理到 8000
 ## 构建
 
 ```powershell
-npm run build   # tsc -b + vite build，产物在 dist，后端会直接伺服
+npm run build   # tsc -b + vite build，产物在 dist，后端直接伺服
 ```
 
 ## 结构
@@ -27,17 +28,20 @@ npm run build   # tsc -b + vite build，产物在 dist，后端会直接伺服
 ```
 src/
 ├─ api/         后端接口客户端 + JSON 类型（字段名保持 snake_case）
-├─ lib/         格式化、任务轮询、sessionStorage、时间轴工具
-├─ router.tsx   手写 hash 路由（#/、#/library、#/p/:id/{analyze,auto,edit}）
-├─ pages/       Home / Library / Analyze / Auto / Editor
-├─ components/  ui + 按页面分组
+├─ components/  ui + 按页面分组（home/library/analyze/auto/editor/digital）+ 根目录共享组件（AppShell/Settings/UploadDropzone）
 ├─ hooks/       数据与编辑器状态
-└─ styles/      tokens / base / ui + 各页面 CSS
+├─ lib/         格式化、帧时间码、媒体 URL、toast、存储
+├─ pages/       Home / Library / Analyze / Auto / Editor / DigitalHuman / DigitalHumanCreate
+├─ preview/gl/  WebGL2 特效/花字预览
+├─ router.tsx   Hash 路由（#/、#/library、#/p/:id/{analyze,auto,edit}、#/digital-human、#/digital-human/create）
+└─ styles/      tokens / base / ui + 页面/组件 CSS
 ```
 
 ## 约定
 
-- 不引 UI 库、不引路由库，样式用 CSS 变量（`styles/tokens.css`）。
+- 不引 UI 库、不引路由库；样式用 CSS 变量（`styles/tokens.css`）。
 - 后端 JSON 字段不做驼峰转换。
 - 缩略图/视频地址统一用 `mediaThumbUrl` / `mediaFileUrl`，不要自己拼 URL。
-- 改了页面样式，直接改对应 `styles/*.css`，不要往 `ui.css` 里堆。
+- 页面样式改对应 `styles/*.css`，不要往 `ui.css` 堆页面布局。
+- `ed-` 是深色编辑器作用域；`mp-` 是素材选择器的深色遮罩 + 浅色面板，不要混说。
+- 小确认框可用浅色 `ui/Modal`；媒体预览/大弹层用编辑器深色作用域。

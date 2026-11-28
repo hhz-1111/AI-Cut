@@ -1,36 +1,29 @@
 # 文档入口
 
+> 代码是唯一事实源。文档只做导航和已定案说明；和代码冲突时以代码为准，并回来改文档。
+
 ## 先看
 
-1. [README](../README.md)：这是什么、怎么装、怎么跑、怎么测
-2. [ARCHITECTURE.md](ARCHITECTURE.md)：分层、数据流、模块职责、改哪里
-3. [DECISIONS.md](DECISIONS.md)：已定案的产品/技术结论与默认开关
-4. [UI_STANDARD.md](UI_STANDARD.md)：颜色、按钮、弹窗、提示的统一规范
-5. [CONTRIBUTING.md](../CONTRIBUTING.md)：分支、提交、PR 检查
-6. [RELEASE.md](../RELEASE.md)：版本号、测试、tag、发布、回滚
+1. [README](../README.md)：安装、启动、测试、目录
+2. [AGENTS](../AGENTS.md)：协作/代码/架构硬规则（最高约定）
+3. [ARCHITECTURE](ARCHITECTURE.md)：分层、模块职责、数据流、**改哪里**
+4. [DECISIONS](DECISIONS.md)：产品/技术已定案与 no-go
+5. [CONTRIBUTING](../CONTRIBUTING.md)：分支、提交、PR 检查
+6. [RELEASE](../RELEASE.md)：版本、检查、tag、发布、回滚
 
-## 技术规格
+## 按能力查
 
-`specs/` 下是当前有效的产品/技术规格，按能力分：
-
-- 产品/技术总览：`specs/PRD.md`、`specs/TECH_DESIGN.md`、`specs/ADDENDUM.md`
-- 时间轴与编辑：`specs/TIMELINE_REDESIGN.md`、`specs/INTERVAL_EDITING.md`、`specs/BROLL_SEGMENT_SUBTITLE_RULES.md`
-- 字幕：`specs/SUBTITLE_STYLE_SYSTEM.md`、`specs/SUBTITLE_ANIMATION.md`、`specs/SUBTITLE_ACCEPTANCE.md`
-- 检测/配镜/素材库：`specs/DETECTION.md`、`specs/MATCHING.md`、`specs/LIBRARY.md`
-- 导出/特效：`specs/EXPORT.md`、`specs/FANCY_TEXT_AND_EFFECTS.md`
-
-`reference/` 是外部格式/参数档案（剪映草稿、动画参数包），只作参考，不是现状依据。
-
-## 能力手册
-
-- [CACHING.md](CACHING.md)：代理/特效/花字缓存与清理
-- [PREVIEW_ARCHITECTURE.md](PREVIEW_ARCHITECTURE.md)：预览链路、多档画质、JASSUB
-- [INCREMENTAL_EDIT_DESIGN.md](INCREMENTAL_EDIT_DESIGN.md)：增量编辑
-- [GPU_EFFECTS_HANDBOOK.md](GPU_EFFECTS_HANDBOOK.md)：GPU 特效能力与限制
-- [HUAZI_HANDBOOK.md](HUAZI_HANDBOOK.md)：花字样式/动画/烘焙
+| 文档 | 内容 |
+| --- | --- |
+| [TIMELINE](TIMELINE.md) | 帧模型、时间轴结构、空镜区间、重选素材时段、撤销/写回 |
+| [SUBTITLE](SUBTITLE.md) | 字幕数据/独立轨/识别/重建/可见性/预览/出片/SRT |
+| [PIPELINE](PIPELINE.md) | 素材库 → 检测/配镜 → 精修 → 出片主链路 |
+| [RENDER](RENDER.md) | 预览、FFmpeg 渲染、缓存、性能开关、no-go |
+| [DIGITAL_HUMAN](DIGITAL_HUMAN.md) | 数字人页面/任务/音色/气口/空镜 |
+| [UI_STANDARD](UI_STANDARD.md) | 前端样式/组件/命名/检查表 |
 
 ## 维护规则
 
-- 同一事实只写一处；代码 > `DECISIONS.md` > 规格/手册。
-- 改行为时同步改对应文档和 `CHANGELOG.md`。
-- 内部计划、审计、设计截图、过程记录不进本仓库。
+- 同一事实只写一处；改行为时同步改对应文档和 `CHANGELOG.md`。
+- 不保留历史计划/审计/设计截图/旧 PRD；需要追溯去旧内部仓库，不进本仓库。
+- 文档里的文件路径必须能在仓库里找到；链接失效视为 bug。

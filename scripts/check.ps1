@@ -28,4 +28,4 @@ try {
     Pop-Location
 }
 
-Write-Host '检查通过。'
+Write-Host '[OK] check passed'

@@ -20,11 +20,13 @@ git push -u origin feat/<短名>
 
 ## 1. 版本号
 
-语义化版本 `MAJOR.MINOR.PATCH`：
+版本号固定三位 `MAJOR.MINOR.PATCH`，**补丁号只到 9，不进位成两位数**：
 
+- `0.1.9` 之后直接 `0.2.0`，不允许 `0.1.10 / 0.1.11`；
+- `0.9.9` 之后 `1.0.0`；
 - **MAJOR**：不兼容的数据/接口变更（例如时间轴 schema 不兼容）
 - **MINOR**：向后兼容的新功能
-- **PATCH**：修复、文档、不影响兼容性的改动
+- **PATCH**：修复、文档、不影响兼容性的改动，最多到 9
 
 版本号必须同时存在于：
 
@@ -36,7 +38,7 @@ git push -u origin feat/<短名>
 用脚本统一改，不手改多处：
 
 ```powershell
-.\scripts\release.ps1 -Version 0.1.11
+.\scripts\release.ps1 -Version 0.2.0
 ```
 
 ## 2. 发布前检查
@@ -67,7 +69,7 @@ npm --prefix apps/web run build
 在 `CHANGELOG.md` 顶部新增：
 
 ```markdown
-## [0.1.11] - 2026-12-01
+## [0.2.0] - 2026-12-01
 
 ### 新增
 - ...
@@ -85,16 +87,16 @@ npm --prefix apps/web run build
 
 ```powershell
 git add pyproject.toml apps/web/package.json CHANGELOG.md
-git commit -m "release: v0.1.11"
-git tag -a v0.1.11 -m "v0.1.11"
+git commit -m "release: v0.2.0"
+git tag -a v0.2.0 -m "v0.2.0"
 git push origin main
-git push origin v0.1.11
+git push origin v0.2.0
 ```
 
 或者直接：
 
 ```powershell
-.\scripts\release.ps1 -Version 0.1.11
+.\scripts\release.ps1 -Version 0.2.0
 ```
 
 脚本会做：
@@ -121,8 +123,8 @@ git push origin v0.1.11
 ```powershell
 # 回滚到上一个稳定 tag 的代码（新提交，不改历史）
 git revert <问题提交>
-git tag -a v0.1.12 -m "v0.1.12 回滚 ..."
-git push origin main v0.1.12
+git tag -a v0.2.1 -m "v0.2.1 回滚 ..."
+git push origin main v0.2.1
 ```
 
 **不要 force push `main`，不要删除已发布的 tag。** 紧急修复走 `hotfix/<版本>` 分支，验收后合并、按 PATCH 发版。

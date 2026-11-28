@@ -1,4 +1,6 @@
-﻿# AI-Cut
+# AI-Cut
+
+版本：**0.2.0**
 
 口播视频自动剪辑工具：在已有口播成片里按帧替换空镜、重建/校对字幕、加音乐与图片。
 不从零生成视频，只做覆盖式精修，成片总时长不变。
@@ -17,7 +19,8 @@
 | 本地切镜头 + 语义配镜 + 素材库 | ✅ |
 | 空镜区间重选素材时段（固定区间、只滑素材入点） | ✅ |
 | 导出（工程尺寸/竖屏、NVENC/libx264） | ✅ |
-| 数字人成片、脚本直出 | 部分/未完成 |
+| 数字人成片 | 部分能力（页面/任务/音色/气口链路已存在） |
+| 脚本直出 | 未完成 |
 
 ## 环境要求
 
@@ -64,7 +67,7 @@ npm --prefix apps/web run dev
 - `config.example.json`：配置样板，复制成 `config/app.json` 后按本机修改。
 - `config/projects.json`：项目/素材分类示例。按自己的业务改；不要提交真实客户/老师姓名。
 - `config/style.json`：字幕样式，**不进版本库**；不建时用代码内实测默认值。
-- `MIMO_API_KEY`：可选，多模态配镜/字幕校对用；只从环境变量读，不写进仓库。
+- `MIMO_API_KEY`：可选，多模态画面理解/配镜用；只从环境变量读，不写进仓库。
 - 完整配置说明见 [config/README.md](config/README.md)。
 
 ## 测试
@@ -88,24 +91,30 @@ tests/             单元、接口、真实工程回归测试
 assets/            运行必需公开素材（开源字体、特效资源）
 config/            配置样板与分类示例
 scripts/           检查、打包、发布、维护脚本
-docs/              架构、决策、规范、技术规格
+docs/              架构、决策、规范、时间轴/字幕/渲染/主链路
 packaging/         安装包构建
 ```
 
 ## 文档
 
 - [docs/INDEX.md](docs/INDEX.md)：文档入口
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)：分层与数据流
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)：分层、模块职责、改哪里
 - [docs/DECISIONS.md](docs/DECISIONS.md)：已定案的产品/技术结论
+- [docs/TIMELINE.md](docs/TIMELINE.md)：时间轴、区间、重选素材时段
+- [docs/SUBTITLE.md](docs/SUBTITLE.md)：字幕独立轨、识别、可见性、导出
+- [docs/PIPELINE.md](docs/PIPELINE.md)：素材→分析→配镜→精修→出片
+- [docs/RENDER.md](docs/RENDER.md)：预览、渲染、缓存
+- [docs/DIGITAL_HUMAN.md](docs/DIGITAL_HUMAN.md)：数字人链路
+- [docs/UI_STANDARD.md](docs/UI_STANDARD.md)：前端组件/样式规范
 - [CONTRIBUTING.md](CONTRIBUTING.md)：开发、提交、分支规范
 - [RELEASE.md](RELEASE.md)：版本号、检查、打标签、发布流程
 - [CHANGELOG.md](CHANGELOG.md)：版本变更
 
 ## 素材与授权
 
-- `assets/fonts/` 只带 **Apache 2.0** 字体（思源黑体 Heavy/Bold）。
+- 默认字体/思源黑体为 **Apache 2.0**（`SourceHanSansCN-Heavy.otf`、`_思源黑体...Bold.otf`）。
+- OPPO Sans 五档按 OPPO 自身授权使用；对外分发前确认授权。
 - 字由（HelloFont）商用字体**不随仓库分发**；需要时放在 `assets/fonts/HelloFont/`，仅限本机/已授权环境使用。
-- OPPO Sans 字体按 OPPO 自身授权使用；对外分发前请确认授权。
 - 仓库不含角标/警示语；需要时把自己的透明 PNG 放进 `assets/overlays/`，并在 `config/app.json` 里登记。
 
 ## 已知限制

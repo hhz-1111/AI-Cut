@@ -18,7 +18,7 @@ from .schemas_export import ExportResult
 TITLE_MAX_CHARS = 60
 
 # 接口版本。app 建实例和 health 检查都要用，放这里避免互相 import
-API_VERSION = "0.1.10"
+API_VERSION = "0.2.0"
 API_TITLE = "Cut 后端"
 
 
