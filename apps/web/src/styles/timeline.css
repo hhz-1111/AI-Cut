@@ -1,0 +1,221 @@
+/* 时间轴：标尺 + 六轨（字幕/空镜/原片/原声/BGM/音效）+ 播放头/吸附线/预览轴 + 音乐库音频行。
+   改时间轴只动这里；深色变量来自 .ed-page（tokens.css 末尾）。 */
+
+/* ============ 卡片与工具条（40px） ============ */
+/* Dock 高 320 时：40 工具条 + 6 轨 266 + 6 个 2px 间隙 = 318，刚好放下（轨道高度见 timelineStyle.ts）。 */
+.ed-tl-card{padding:0 12px}
+.ed-tl-head{display:flex;align-items:center;height:40px;flex:none;gap:10px}
+.ed-tl-controls{display:flex;align-items:center;gap:6px;flex:none;flex-wrap:nowrap;min-width:0}
+.ed-tl-icon-btn{height:26px;padding:0 8px;border-radius:7px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font-size:11px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.ed-tl-icon-btn:hover{border-color:var(--brand-line);color:var(--brand-strong)}
+.ed-tl-icon-btn.on{background:var(--brand-soft);border-color:var(--brand-line);color:var(--brand-strong)}
+.ed-tl-undo,.ed-tl-redo{width:26px;height:26px;border-radius:7px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);display:grid;place-items:center}
+.ed-tl-undo:hover:not(:disabled),.ed-tl-redo:hover:not(:disabled){border-color:var(--brand-line);color:var(--brand-strong)}
+.ed-tl-undo:disabled,.ed-tl-redo:disabled{opacity:.35;cursor:not-allowed}
+.ed-tl-split{height:26px;padding:0 9px;border-radius:7px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;gap:5px}
+.ed-tl-split:hover:not(:disabled){border-color:var(--brand-line);color:var(--brand-strong)}
+.ed-tl-split:disabled{opacity:.4;cursor:not-allowed}
+
+/* 缩放：圆点滑块，往左块小、往右块大；双击/右键复位全片。 */
+.ed-tl-zoom{display:flex;align-items:center;gap:7px;height:26px;padding:0 8px;border-radius:7px;border:1px solid var(--line);background:var(--surface)}
+.ed-tl-zoom-range{width:104px;height:14px;appearance:none;background:transparent;cursor:pointer}
+.ed-tl-zoom-range::-webkit-slider-runnable-track{height:2px;border-radius:2px;background:var(--line)}
+.ed-tl-zoom-range::-webkit-slider-thumb{appearance:none;width:10px;height:10px;margin-top:-4px;border-radius:50%;background:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.ed-tl-zoom-range:hover::-webkit-slider-thumb{background:var(--brand-strong)}
+.ed-tl-zoom-range:disabled{opacity:.4;cursor:default}
+.ed-tl-zoom-range::-moz-range-track{height:2px;border-radius:2px;background:var(--line)}
+.ed-tl-zoom-range::-moz-range-thumb{width:10px;height:10px;border:0;border-radius:50%;background:var(--ink)}
+.ed-tl-zoom-value{min-width:34px;height:22px;border-radius:5px;text-align:center;font-size:10.5px;color:var(--ink-3);font-variant-numeric:tabular-nums;background:none}
+.ed-tl-zoom-value:hover{background:var(--surface-3);color:var(--ink)}
+
+/* ============ 主体：轨头列 + 横向滚动内容 ============ */
+.ed-tl-main{display:flex;align-items:stretch;min-width:0;min-height:0;overflow:hidden}
+/* 轨头列 120px；窄屏按屏幕宽度收窄（交接文档 §3.4）。 */
+.ed-tl-icons{flex:none;width:120px;display:flex;flex-direction:column;gap:2px;padding-right:8px;border-right:1px solid var(--line-2)}
+@media (max-width:1500px){.ed-tl-icons{width:110px}}
+@media (max-width:1400px){.ed-tl-icons{width:96px}}
+.ed-tl-icons-ruler{height:var(--tl-ruler-h);flex:none}
+.ed-tl-track-icon{display:flex;align-items:center;justify-content:space-between;gap:4px;flex:none;padding:0 2px 0 4px;border-radius:4px;min-width:0}
+.ed-tl-track-icon:hover{background:var(--surface-3)}
+.ed-tl-track-name{font-size:10.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ed-tl-mute{position:relative;flex:none;width:20px;height:20px;border-radius:5px;display:grid;place-items:center;color:var(--ink-3)}
+.ed-tl-mute:hover{background:var(--surface-4);color:var(--ink)}
+.ed-tl-mute.off{color:var(--ink-4)}
+.ed-tl-mute.off::after{content:"";position:absolute;width:15px;height:1.5px;border-radius:1px;background:currentColor;transform:rotate(-45deg)}
+.ed-tl-scroll{flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;padding-bottom:2px}
+.ed-tl-scroll::-webkit-scrollbar{height:8px}
+.ed-tl-scroll::-webkit-scrollbar-thumb{background:var(--scroll-thumb);border-radius:99px}
+.ed-tl-scroll::-webkit-scrollbar-thumb:hover{background:var(--scroll-thumb)}
+.ed-tl-scroll::-webkit-scrollbar-track{background:transparent}
+.ed-tl-canvas{position:relative;min-width:1px}
+.ed-tl-track{position:relative;display:flex;flex-direction:column;gap:2px;touch-action:none;user-select:none;cursor:pointer}
+.ed-tl-track.editing .ed-tl-lane.broll{cursor:crosshair}
+
+/* ============ 标尺 ============ */
+.ed-tl-ruler{position:relative;height:var(--tl-ruler-h);flex:none;border-bottom:1px solid var(--line-2);cursor:ew-resize}
+.ed-tl-tick{position:absolute;top:0;bottom:0;width:1px;pointer-events:none}
+.ed-tl-tick-line{position:absolute;left:0;top:10px;bottom:0;width:1px;background:var(--tick)}
+.ed-tl-tick-label{position:absolute;left:3px;top:1px;font-size:10px;line-height:10px;color:var(--ink-4);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ============ 轨道公共 ============ */
+.ed-tl-lane{position:relative;border-radius:6px;overflow:hidden}
+.ed-tl-lane.subtitle{height:var(--tl-sub-h);background:var(--surface-2);cursor:crosshair;overflow:visible}
+.ed-tl-lane.broll{height:var(--tl-broll-h);background:var(--lane-broll);box-shadow:inset 0 0 0 1px var(--line-2)}
+.ed-tl-lane.source{height:var(--tl-source-h);background:linear-gradient(100deg,var(--lane-source-a),var(--lane-source-b))}
+.ed-tl-lane.audio{height:var(--tl-voice-h);background:var(--lane-audio);box-shadow:inset 0 0 0 1px var(--line-2)}
+/* BGM / 音效轨：没内容时整条不渲染（等于折叠），拖音乐库时临时展开当投放区。 */
+.ed-tl-lane.audio-track{background:var(--lane-audio);box-shadow:inset 0 0 0 1px var(--line-2)}
+.ed-tl-lane.audio-track.bgm{height:var(--tl-bgm-h)}
+.ed-tl-lane.audio-track.sfx{height:var(--tl-sfx-h)}
+.ed-tl-lane-tag{display:none}
+.ed-tl-lane-empty{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:10.5px;color:var(--ink-4);pointer-events:none;white-space:nowrap}
+
+/* ============ 字幕块 ============ */
+.ed-sub-clip{position:absolute;top:3px;bottom:3px;min-width:3px;display:flex;align-items:center;gap:2px;padding:0 4px;border-radius:3px;background:#3b404c;color:#eef0f5;cursor:grab;overflow:hidden;container-type:inline-size;transition:background .12s}
+.ed-sub-clip:hover{background:#474d5c}
+.ed-sub-clip.selected{background:#4f586a;box-shadow:inset 0 0 0 2px #fff}
+.ed-sub-clip.dragging{cursor:grabbing;z-index:4;opacity:.94;box-shadow:inset 0 0 0 2px #fff,0 3px 12px rgba(0,0,0,.5)}
+.ed-sub-clip.dragging.snapped{box-shadow:inset 0 0 0 2px #fff,0 0 0 2px rgba(255,90,54,.6),0 3px 12px rgba(0,0,0,.5)}
+.ed-sub-icon{flex:none;font-size:10px;font-weight:700;line-height:13px;padding:0 2px;border-radius:3px;background:rgba(255,255,255,.18)}
+.ed-sub-icon-a{font-size:8px;margin-left:1px;opacity:.85}
+.ed-sub-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10.5px;line-height:1.2}
+.ed-tl-anim-mark {flex:none;font-size:10px;line-height:12px;padding:0 2px;border-radius:3px;background:rgba(255,255,255,.16);color:#ffd8cc}
+.ed-sub-draft{position:absolute;top:3px;bottom:3px;z-index:5;pointer-events:none;border-radius:3px;background:rgba(47,107,255,.3);border:1px dashed #6c9dff}
+/* 选中块的左右边界：透明热区（data-sub-handle 继续可拖），不画橙白把手。 */
+.ed-sub-handle{position:absolute;top:0;bottom:0;transform:translateX(-50%);width:12px;z-index:6;cursor:ew-resize;background:transparent;border:0;box-shadow:none}
+@container (max-width: 34px){.ed-sub-icon-a{display:none}}
+@container (max-width: 30px){.ed-sub-icon{display:none}}
+
+/* ============ 空镜块 ============ */
+.ed-clip{position:absolute;top:2px;bottom:2px;min-width:3px;border-radius:5px;overflow:visible;display:flex;align-items:flex-end;background-size:cover;background-position:50% 50%;background-color:#7a8190;box-shadow:inset 0 0 0 1px rgba(255,90,54,.6);cursor:grab;transition:box-shadow .15s;container-type:inline-size}
+.ed-clip-shade{position:absolute;inset:0;border-radius:5px;background:linear-gradient(180deg,rgba(17,18,22,.08) 0%,rgba(17,18,22,.62) 100%);pointer-events:none}
+.ed-clip:hover{box-shadow:inset 0 0 0 2px var(--brand)}
+.ed-clip.sel{z-index:4;box-shadow:inset 0 0 0 2px var(--brand)}
+.ed-clip.kept{background-color:var(--clip-kept);background-size:cover;background-position:50% 50%;box-shadow:inset 0 0 0 1px var(--line)}
+.ed-clip.kept .ed-clip-shade{background:repeating-linear-gradient(135deg,rgba(255,255,255,.4),rgba(255,255,255,.4) 5px,rgba(255,255,255,0) 5px,rgba(255,255,255,0) 10px)}
+.ed-clip.missing{box-shadow:inset 0 0 0 2px #e0a03a}
+.ed-clip-name{position:absolute;left:6px;top:5px;right:6px;z-index:3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;font-weight:600;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.65);pointer-events:none}
+.ed-clip-cat{position:absolute;left:6px;bottom:4px;z-index:3;max-width:calc(100% - 48px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;color:#ffe7df;background:rgba(17,18,22,.4);border-radius:3px;padding:1px 4px;pointer-events:none}
+.ed-clip-loop{position:absolute;right:5px;top:5px;z-index:3;font-size:10px;color:#2b2d33;background:rgba(255,255,255,.82);border-radius:3px;padding:1px 4px;pointer-events:none}
+/* 时长徽标钉在右下角；分类 chip 的宽度让出徽标的位置，免得两个字叠在一起。 */
+.ed-clip-badges{position:absolute;right:5px;bottom:4px;z-index:3;display:flex;flex-direction:column;align-items:flex-end;gap:2px;pointer-events:none}
+.ed-clip-dur{font-size:10px;font-weight:700;line-height:14px;color:#fff;background:rgba(17,18,22,.52);border-radius:3px;padding:0 4px;font-variant-numeric:tabular-nums}
+.ed-clip-warn{font-size:10px;color:#fff;background:rgba(224,160,58,.9);border-radius:3px;padding:1px 4px;pointer-events:none}
+.ed-clip-no{position:absolute;left:4px;bottom:-1px;z-index:3;font-size:10px;font-weight:700;color:rgba(255,255,255,.75);pointer-events:none}
+.ed-clip.kept .ed-clip-name,.ed-clip.kept .ed-clip-no{color:var(--ink-2);text-shadow:none}
+/* fit 全片时一块只有几十像素：先让位给缩略图，别让文字挤成一坨。 */
+@container (max-width: 96px){.ed-clip-cat{display:none}}
+@container (max-width: 78px){.ed-clip-name{display:none}}
+@container (max-width: 58px){.ed-clip-loop{display:none}}
+@container (max-width: 44px){.ed-clip-warn,.ed-clip-dur{display:none}}
+.ed-draft{position:absolute;top:2px;bottom:2px;z-index:5;pointer-events:none;background:rgba(47,107,255,.24);border:1px dashed #2f6bff;border-radius:5px}
+/* 选中块的左右边界：透明热区（data-handle 继续可拖），不画橙白把手。 */
+.ed-handle{position:absolute;top:0;bottom:0;width:14px;z-index:7;cursor:ew-resize;background:transparent;border:0;box-shadow:none}
+.ed-handle.left{left:-7px}
+.ed-handle.right{right:-7px}
+
+/* 左栏段列表的区间时长：和时间轴区间块是同一份数据，配色/字号跟着走。 */
+.ed-seg-dur{flex:none;margin-left:auto;font-size:10.5px;font-weight:700;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ============ 原片缩略图 / 音频波形 ============ */
+.ed-film{position:absolute;inset:0;display:flex}
+.ed-film-tile{flex:1 1 0;min-width:0;overflow:hidden;background:linear-gradient(100deg,var(--film-tile-a),var(--film-tile-b));border-right:1px solid rgba(255,255,255,.35)}
+.ed-film-tile:last-child{border-right:0}
+.ed-film-img{width:100%;height:100%;object-fit:cover;display:block}
+.ed-src-marks{position:absolute;inset:0;pointer-events:none}
+/* 替换范围用蓝色，和橙色播放头/黄色预览轴分开，一眼能区分。
+   只画左边一条 2px 边界：两个相邻区间各画左右两条的话，交界处会叠成 4px，
+   看起来就是"一个粗一个细"。box-sizing 让宽度按区间算，不再多出边框。 */
+.ed-src-mark{position:absolute;top:0;bottom:0;box-sizing:border-box;background:rgba(47,107,255,.14);border-left:2px solid rgba(47,107,255,.72)}
+.ed-src-mark.kept{background:rgba(90,98,110,.16);border-left-color:rgba(90,98,110,.45)}
+.ed-src-mark.active{background:rgba(47,107,255,.22)}
+.ed-tl-wave{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+
+/* ============ 播放头 / 吸附线 / 预览轴 ============ */
+.ed-playhead{position:absolute;top:0;bottom:0;width:2px;border-radius:2px;background:var(--brand);transform:translateX(-50%);pointer-events:none;z-index:8;box-shadow:0 0 0 1px rgba(255,255,255,.75)}
+.ed-playhead::before{content:"";position:absolute;left:50%;top:-1px;width:10px;height:10px;border-radius:3px 3px 50% 50%;background:var(--brand);transform:translateX(-50%);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+/* 线本身不接事件；拖拽区只留标尺那一条（播放头只能在轨道外拖，轨道内让给块手势）。 */
+.ed-playhead-grip{position:absolute;left:50%;top:0;height:var(--tl-ruler-h,22px);width:18px;transform:translateX(-50%);pointer-events:auto;cursor:ew-resize;touch-action:none}
+.ed-snap-line{position:absolute;top:0;bottom:0;width:1px;background:#2f6bff;transform:translateX(-50%);pointer-events:none;z-index:7;box-shadow:0 0 0 1px rgba(255,255,255,.65)}
+.ed-preview-axis{position:absolute;top:0;bottom:0;width:1.5px;background:#ffd400;transform:translateX(-50%);pointer-events:none;z-index:9;box-shadow:0 0 0 1px rgba(0,0,0,.18)}
+.ed-preview-axis::before{content:"";position:absolute;left:50%;top:-1px;width:8px;height:8px;border-radius:50%;background:#ffd400;transform:translateX(-50%);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.ed-preview-time{position:absolute;top:1px;transform:translateX(-50%);z-index:10;padding:1px 5px;border-radius:4px;background:rgba(255,212,0,.94);color:#3a2f00;font-size:10px;font-weight:700;font-variant-numeric:tabular-nums;pointer-events:none;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+
+/* ============ 快捷键下拉 ============ */
+.ed-tl-help{position:relative;flex:none}
+.ed-tl-help-panel{position:absolute;right:0;top:calc(100% + 6px);z-index:1200;width:290px;max-height:min(70vh,440px);overflow:auto;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 44px rgba(0,0,0,.18)}
+.ed-tl-help-panel section+section{margin-top:8px;padding-top:8px;border-top:1px solid var(--line-2)}
+.ed-tl-help-panel h4{margin:0 0 4px;font-size:10px;font-weight:700;color:var(--ink-4);letter-spacing:.04em}
+.ed-tl-help-row{display:flex;align-items:center;justify-content:space-between;gap:14px;height:26px;padding:0 4px;font-size:11.5px;color:var(--ink-2)}
+.ed-tl-help-row kbd{flex:none;padding:1px 6px;border-radius:5px;background:var(--surface-3);border:1px solid var(--line-2);color:var(--ink-2);font-family:inherit;font-size:10.5px;white-space:nowrap}
+
+/* ============ 右键菜单 ============ */
+.ed-tl-menu{position:fixed;z-index:1000;min-width:150px;padding:5px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 18px 44px rgba(0,0,0,.18);display:flex;flex-direction:column;gap:1px}
+.ed-tl-menu-item{display:flex;align-items:center;gap:7px;height:30px;padding:0 9px;border-radius:7px;font-size:12px;color:var(--ink-2);text-align:left;white-space:nowrap}
+.ed-tl-menu-item:hover:not(:disabled){background:var(--surface-3);color:var(--ink)}
+.ed-tl-menu-item.danger{color:var(--danger)}
+.ed-tl-menu-item.danger:hover{background:var(--warn-tint)}
+.ed-tl-menu-item:disabled{opacity:.4;cursor:not-allowed}
+
+/* ============ BGM / 音效片段 ============ */
+/* 两条轨用两套色系，一眼分得开：BGM 蓝紫、音效青绿。
+   片段整体压在播放头（z8，18px 拖拽区）之上，否则边缘热区被播放头吃掉拖不动。 */
+.ed-audio-clip{position:absolute;top:2px;bottom:2px;min-width:3px;z-index:9;border-radius:5px;overflow:hidden;cursor:grab;background:linear-gradient(180deg,var(--blue-soft) 0%,var(--violet-soft) 100%);border:1px solid var(--violet);container-type:inline-size}
+.ed-audio-clip.sfx{background:linear-gradient(180deg,var(--green-soft) 0%,#0c1d16 100%);border-color:var(--green)}
+/* 波形取不到（后端 404/失败）时的兜底纹理；有波形时被盖住。 */
+.ed-audio-clip::after{content:"";position:absolute;inset:auto 0 2px 0;height:42%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.45) 0 1px,transparent 1px 3px);opacity:.1;pointer-events:none}
+.ed-audio-wave{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;pointer-events:none;opacity:.8}
+/* 顶部 2px 高光 + 底部暗色（名字压在波形上要能看清） */
+.ed-audio-clip-shade{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.16) 0,rgba(255,255,255,.02) 2px,rgba(8,9,14,.05) 45%,rgba(8,9,14,.78) 100%)}
+.ed-audio-clip:hover{border-color:var(--ink-2)}
+.ed-audio-clip.sel{z-index:10;box-shadow:inset 0 0 0 2px var(--ink)}
+.ed-audio-clip.dragging{z-index:11;cursor:grabbing;opacity:.92;box-shadow:inset 0 0 0 2px var(--ink),0 4px 14px rgba(0,0,0,.5)}
+.ed-audio-clip-name{position:absolute;left:7px;bottom:2px;z-index:3;max-width:calc(100% - 14px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;font-weight:600;color:var(--ink);text-shadow:0 1px 2px rgba(0,0,0,.85)}
+@container (max-width: 56px){.ed-audio-clip-name{display:none}}
+.ed-audio-edge{position:absolute;top:0;bottom:0;width:8px;z-index:4;padding:0;border:0;background:none;cursor:ew-resize}
+.ed-audio-edge.left{left:0}
+.ed-audio-edge.right{right:0}
+.ed-audio-edge:hover{background:rgba(255,255,255,.16)}
+
+/* ============ 片段浮层：音量 / 淡入淡出 / 循环（只有右键片段才弹） ============ */
+.ed-audio-panel{position:fixed;z-index:1300;width:272px;padding:10px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:0 18px 44px rgba(0,0,0,.55);display:flex;flex-direction:column;gap:9px}
+.ed-audio-panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--ink)}
+.ed-audio-panel-head strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.ed-audio-panel-head span{flex:none;font-size:10.5px;color:var(--ink-4);font-variant-numeric:tabular-nums}
+.ed-audio-panel-foot{display:flex;align-items:center;justify-content:flex-end;gap:8px;font-size:10.5px;color:var(--ink-4)}
+.ed-audio-range{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--ink-3)}
+.ed-audio-range-label{flex:none;width:30px}
+.ed-audio-range input[type="range"]{flex:1;min-width:0;height:14px;appearance:none;background:transparent;cursor:pointer}
+.ed-audio-range input[type="range"]::-webkit-slider-runnable-track{height:2px;border-radius:2px;background:var(--line)}
+.ed-audio-range input[type="range"]::-webkit-slider-thumb{appearance:none;width:10px;height:10px;margin-top:-4px;border-radius:50%;background:var(--ink)}
+.ed-audio-range input[type="range"]::-moz-range-track{height:2px;border-radius:2px;background:var(--line)}
+.ed-audio-range input[type="range"]::-moz-range-thumb{width:10px;height:10px;border:0;border-radius:50%;background:var(--ink)}
+.ed-audio-range-val{flex:none;width:40px;text-align:right;font-variant-numeric:tabular-nums}
+.ed-audio-loop{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ink-3);cursor:pointer}
+.ed-audio-loop input{accent-color:var(--brand)}
+
+/* ============ 音乐库 tab（右栏第三个 tab） ============ */
+.ed-music-panel{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;padding:10px 12px 12px;overflow:hidden}
+.ed-music-switch{display:flex;gap:4px;padding:3px;border-radius:9px;background:var(--surface-2);border:1px solid var(--line-2);flex:none}
+.ed-music-switch button{flex:1;height:28px;border-radius:7px;font-size:12px;font-weight:600;color:var(--ink-3)}
+.ed-music-switch button.on{background:var(--surface-3);color:var(--ink)}
+.ed-music-search{display:flex;align-items:center;gap:6px;height:32px;flex:none;padding:0 9px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink-4)}
+.ed-music-search input{flex:1;min-width:0;height:100%;background:none;border:0;outline:none;color:var(--ink);font-size:12px}
+.ed-music-list{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:1px}
+.ed-audio-row{display:flex;align-items:center;gap:8px;height:34px;flex:none;padding:0 6px;border-radius:7px;cursor:grab}
+.ed-audio-row:hover{background:var(--surface-3)}
+.ed-audio-row.playing{background:var(--brand-soft)}
+.ed-audio-row-play{flex:none;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);display:grid;place-items:center}
+.ed-audio-row.playing .ed-audio-row-play{background:var(--brand);border-color:var(--brand);color:#fff}
+.ed-audio-row-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:var(--ink)}
+.ed-audio-row-tag{flex:none;font-size:10px;color:var(--ink-3);background:var(--surface-3);border-radius:4px;padding:1px 5px}
+.ed-audio-row-dur{flex:none;font-size:10.5px;color:var(--ink-4);font-variant-numeric:tabular-nums}
+.ed-audio-row-add{flex:none;width:22px;height:22px;border-radius:6px;color:var(--ink-3);display:grid;place-items:center}
+.ed-audio-row-add:hover{background:var(--brand-soft);color:var(--brand-strong)}
+.ed-music-empty{margin:6px 0;font-size:11.5px;color:var(--ink-4);text-align:center}
+.ed-music-empty.error{color:var(--danger)}
+.ed-music-foot{flex:none;display:flex;align-items:center;gap:8px;padding-top:8px;border-top:1px solid var(--line-2);font-size:10.5px;color:var(--ink-4)}
+.ed-music-foot>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ed-music-upload{flex:none;height:28px;padding:0 10px;border-radius:7px;border:1px dashed var(--line);color:var(--ink-2);font-size:11.5px;display:inline-flex;align-items:center;gap:5px}
+.ed-music-upload:hover{border-color:var(--brand-line);color:var(--brand-strong)}
+.ed-music-upload:disabled{opacity:.5;cursor:not-allowed}

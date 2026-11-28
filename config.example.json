@@ -1,0 +1,22 @@
+{
+  "projects_dir": "workspace/projects",
+  "library_dir": "workspace/library",
+  "output_dir": "workspace/output",
+  "export": {
+    "default_warning": "",
+    "overlays": {}
+  },
+  "style_probe": {},
+  "broll_min_sec": 1.2,
+  "broll_max_sec": 4.5,
+  "segment": {
+    "mode": "sentence",
+    "target_lines": 2,
+    "min_lines": 1,
+    "max_lines": 3,
+    "hard_max_lines": 4,
+    "min_line_sec": 1.5,
+    "min_segment_sec": 1.2,
+    "max_group_sec": 4.5
+  }
+}

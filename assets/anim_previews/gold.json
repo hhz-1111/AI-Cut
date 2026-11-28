@@ -1,0 +1,10 @@
+{
+  "effect": "gold",
+  "text": "默认文本",
+  "frames": 12,
+  "cell": [
+    120,
+    120
+  ],
+  "source": "scripts/anim/build_anim_tiles.py"
+}

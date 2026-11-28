@@ -1,0 +1,726 @@
+{
+  "version": 1,
+  "policy": {
+    "min_sec": 0.0,
+    "max_sec": 0.7,
+    "default_sec": 0.5,
+    "min_hold_frames": 0
+  },
+  "presets": [
+    {
+      "id": "fade_in",
+      "name": "渐显",
+      "jianying": [
+        "渐显"
+      ],
+      "default_sec": 0.5,
+      "tracks": {
+        "alpha": [
+          {
+            "at": 0.0,
+            "value": 0.0
+          },
+          {
+            "at": 1.0,
+            "value": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "slide_up",
+      "name": "向上滑动",
+      "jianying": [
+        "向上滑动"
+      ],
+      "default_sec": 0.5,
+      "tracks": {
+        "move_y": [
+          {
+            "at": 0.0,
+            "value": 0.9,
+            "ease": [
+              0.33,
+              1.0,
+              0.68,
+              1.0
+            ]
+          },
+          {
+            "at": 1.0,
+            "value": 0.0
+          }
+        ],
+        "alpha": [
+          {
+            "at": 0.0,
+            "value": 0.0
+          },
+          {
+            "at": 0.35,
+            "value": 1.0,
+            "ease": [
+              0.33,
+              1.0,
+              0.68,
+              1.0
+            ]
+          },
+          {
+            "at": 1.0,
+            "value": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "pop_in",
+      "name": "弹入",
+      "jianying": [
+        "弹入"
+      ],
+      "default_sec": 0.5,
+      "tracks": {
+        "scale": [
+          {
+            "at": 0.0,
+            "value": 0.0,
+            "ease": [
+              0.0,
+              0.0,
+              0.51,
+              1.0
+            ]
+          },
+          {
+            "at": 0.57,
+            "value": 1.1,
+            "ease": [
+              0.2,
+              0.0,
+              0.13,
+              1.0
+            ]
+          },
+          {
+            "at": 1.0,
+            "value": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "shrink_in",
+      "name": "缩小",
+      "jianying": [
+        "缩小"
+      ],
+      "default_sec": 0.5,
+      "tracks": {
+        "scale": [
+          {
+            "at": 0.0,
+            "value": 1.5,
+            "ease": [
+              0.25,
+              0.46,
+              0.45,
+              0.94
+            ]
+          },
+          {
+            "at": 1.0,
+            "value": 1.0
+          }
+        ],
+        "alpha": [
+          {
+            "at": 0.0,
+            "value": 0.0
+          },
+          {
+            "at": 1.0,
+            "value": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "shrink_in_2",
+      "name": "缩小 II",
+      "jianying": [
+        "缩小 II",
+        "缩小II"
+      ],
+      "default_sec": 0.5,
+      "tracks": {
+        "scale": [
+          {
+            "at": 0.0,
+            "value": 10.0,
+            "ease": [
+              0.43,
+              0.09,
+              0.44,
+              0.96
+            ]
+          },
+          {
+            "at": 1.0,
+            "value": 1.0
+          }
+        ],
+        "alpha": [
+          {
+            "at": 0.0,
+            "value": 0.0,
+            "ease": [
+              0.35,
+              0.35,
+              0.65,
+              0.65
+            ]
+          },
+          {
+            "at": 0.4,
+            "value": 1.0
+          },
+          {
+            "at": 1.0,
+            "value": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "enlarge_in",
+      "name": "放大",
+      "jianying": [
+        "放大"
+      ],
+      "default_sec": 0.5,
+      "tracks": {
+        "scale": [
+          {
+            "at": 0.0,
+            "value": 0.5,
+            "ease": [
+              0.25,
+              0.46,
+              0.45,
+              0.94
+            ]
+          },
+          {
+            "at": 1.0,
+            "value": 1.0
+          }
+        ],
+        "alpha": [
+          {
+            "at": 0.0,
+            "value": 0.0
+          },
+          {
+            "at": 1.0,
+            "value": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "typewriter_1",
+      "name": "打字机 I",
+      "jianying": [
+        "打字机 I",
+        "打字机I"
+      ],
+      "default_sec": 0.5,
+      "char_reveal": true,
+      "tracks": {}
+    },
+    {
+      "id": "wipe_up",
+      "name": "向上擦除",
+      "jianying": [
+        "向上擦除"
+      ],
+      "default_sec": 0.5,
+      "clip_direction": "btt",
+      "tracks": {
+        "clip": [
+          {
+            "at": 0.0,
+            "value": 0.0
+          },
+          {
+            "at": 1.0,
+            "value": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "wave_in",
+      "name": "波浪弹入",
+      "jianying": [
+        "波浪弹入"
+      ],
+      "default_sec": 2.0,
+      "max_sec": 2.0,
+      "per_char": {
+        "char_ratio": 0.5,
+        "spread": 0.5
+      },
+      "tracks": {
+        "move_y": [
+          {
+            "at": 0.0,
+            "value": 0.3,
+            "ease": [
+              0.33,
+              1.0,
+              0.68,
+              1.0
+            ]
+          },
+          {
+            "at": 0.3,
+            "value": -0.4,
+            "ease": [
+              0.37,
+              0.0,
+              0.48,
+              1.36
+            ]
+          },
+          {
+            "at": 1.0,
+            "value": 0.0
+          }
+        ],
+        "alpha": [
+          {
+            "at": 0.0,
+            "value": 0.0
+          },
+          {
+            "at": 0.3,
+            "value": 1.0
+          },
+          {
+            "at": 1.0,
+            "value": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "leap_in",
+      "name": "跃进",
+      "jianying": [
+        "跃进"
+      ],
+      "default_sec": 1.2,
+      "max_sec": 1.2,
+      "per_char": {
+        "char_ratio": 0.48,
+        "spread": 0.52
+      },
+      "tracks": {
+        "move_x": [
+          {
+            "at": 0.0,
+            "value": 1.08,
+            "ease": [
+              0.42,
+              0.0,
+              0.58,
+              1.0
+            ]
+          },
+          {
+            "at": 0.3,
+            "value": 0.67
+          },
+          {
+            "at": 0.5,
+            "value": 0.29
+          },
+          {
+            "at": 0.7,
+            "value": 0.07
+          },
+          {
+            "at": 1.0,
+            "value": 0.0
+          }
+        ],
+        "move_y": [
+          {
+            "at": 0.0,
+            "value": 0.53,
+            "ease": [
+              0.42,
+              0.0,
+              0.58,
+              1.0
+            ]
+          },
+          {
+            "at": 0.3,
+            "value": 0.22
+          },
+          {
+            "at": 0.5,
+            "value": -0.01
+          },
+          {
+            "at": 0.7,
+            "value": -0.07
+          },
+          {
+            "at": 1.0,
+            "value": 0.0
+          }
+        ],
+        "alpha": [
+          {
+            "at": 0.0,
+            "value": 0.0,
+            "ease": [
+              0.42,
+              0.0,
+              0.58,
+              1.0
+            ]
+          },
+          {
+            "at": 0.53,
+            "value": 1.0
+          },
+          {
+            "at": 1.0,
+            "value": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "spring_in",
+      "name": "弹簧",
+      "jianying": [
+        "弹簧"
+      ],
+      "default_sec": 0.5,
+      "tracks": {
+        "scale": [
+          {
+            "at": 0.0,
+            "value": 0.0
+          },
+          {
+            "at": 0.02,
+            "value": 0.2058
+          },
+          {
+            "at": 0.04,
+            "value": 0.4943
+          },
+          {
+            "at": 0.06,
+            "value": 0.797
+          },
+          {
+            "at": 0.08,
+            "value": 1.0597
+          },
+          {
+            "at": 0.1,
+            "value": 1.2483
+          },
+          {
+            "at": 0.12,
+            "value": 1.3493
+          },
+          {
+            "at": 0.14,
+            "value": 1.3671
+          },
+          {
+            "at": 0.16,
+            "value": 1.3191
+          },
+          {
+            "at": 0.18,
+            "value": 1.2295
+          },
+          {
+            "at": 0.2,
+            "value": 1.1233
+          },
+          {
+            "at": 0.22,
+            "value": 1.0224
+          },
+          {
+            "at": 0.24,
+            "value": 0.9424
+          },
+          {
+            "at": 0.26,
+            "value": 0.8916
+          },
+          {
+            "at": 0.28,
+            "value": 0.8713
+          },
+          {
+            "at": 0.3,
+            "value": 0.8775
+          },
+          {
+            "at": 0.32,
+            "value": 0.9027
+          },
+          {
+            "at": 0.34,
+            "value": 0.9381
+          },
+          {
+            "at": 0.36,
+            "value": 0.9751
+          },
+          {
+            "at": 0.38,
+            "value": 1.0073
+          },
+          {
+            "at": 0.4,
+            "value": 1.0304
+          },
+          {
+            "at": 0.42,
+            "value": 1.0428
+          },
+          {
+            "at": 0.44,
+            "value": 1.045
+          },
+          {
+            "at": 0.46,
+            "value": 1.0391
+          },
+          {
+            "at": 0.48,
+            "value": 1.0281
+          },
+          {
+            "at": 0.5,
+            "value": 1.0151
+          },
+          {
+            "at": 0.52,
+            "value": 1.0027
+          },
+          {
+            "at": 0.54,
+            "value": 0.9929
+          },
+          {
+            "at": 0.56,
+            "value": 0.9867
+          },
+          {
+            "at": 0.58,
+            "value": 0.9842
+          },
+          {
+            "at": 0.6,
+            "value": 0.985
+          },
+          {
+            "at": 0.62,
+            "value": 0.9881
+          },
+          {
+            "at": 0.64,
+            "value": 0.9924
+          },
+          {
+            "at": 0.66,
+            "value": 0.997
+          },
+          {
+            "at": 0.68,
+            "value": 1.0009
+          },
+          {
+            "at": 0.7,
+            "value": 1.0037
+          },
+          {
+            "at": 0.72,
+            "value": 1.0052
+          },
+          {
+            "at": 0.74,
+            "value": 1.0055
+          },
+          {
+            "at": 0.76,
+            "value": 1.0048
+          },
+          {
+            "at": 0.78,
+            "value": 1.0034
+          },
+          {
+            "at": 0.8,
+            "value": 1.0018
+          },
+          {
+            "at": 0.82,
+            "value": 1.0003
+          },
+          {
+            "at": 0.84,
+            "value": 0.9991
+          },
+          {
+            "at": 0.86,
+            "value": 0.9984
+          },
+          {
+            "at": 0.88,
+            "value": 0.9981
+          },
+          {
+            "at": 0.9,
+            "value": 0.9982
+          },
+          {
+            "at": 0.92,
+            "value": 0.9985
+          },
+          {
+            "at": 0.94,
+            "value": 0.9991
+          },
+          {
+            "at": 0.96,
+            "value": 0.9996
+          },
+          {
+            "at": 0.98,
+            "value": 1.0001
+          },
+          {
+            "at": 1.0,
+            "value": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "gold_in",
+      "name": "金粉飘落",
+      "jianying": [
+        "金粉飘落"
+      ],
+      "default_sec": 1.5,
+      "max_sec": 2.0,
+      "effect": "gold",
+      "preview_frames": 12,
+      "particles": {
+        "count": 160,
+        "size": 0.05,
+        "color": "&H0000D7FF&",
+        "blur": 1,
+        "fall": 0.8,
+        "drift": 0.9,
+        "seed": 23,
+        "layers": 3,
+        "shape": "diamond",
+        "from_head": true,
+        "trail": -0.15
+      },
+      "tracks": {},
+      "clip_direction": "ltr",
+      "head": {
+        "color": "&H0000D7FF&",
+        "size": 3.0,
+        "blur": 24,
+        "alpha": 120,
+        "window": 0.42
+      },
+      "texture": {
+        "name": "gold",
+        "frames": 213,
+        "pattern": "LZ_%05d.png",
+        "scale": 2.2,
+        "fade": 0.12,
+        "aspect": 1.0,
+        "text_blur": 1.0,
+        "offset_x": -0.05,
+        "offset_y": -0.18,
+        "blur": 0.4
+      },
+      "glow": {
+        "color": "&H00FFFFFF&",
+        "blur": 14,
+        "border": 2
+      }
+    },
+    {
+      "id": "snow_in",
+      "name": "冰雪飘动",
+      "jianying": [
+        "冰雪飘动"
+      ],
+      "default_sec": 1.5,
+      "max_sec": 2.0,
+      "effect": "snow",
+      "preview_frames": 12,
+      "particles": {
+        "count": 120,
+        "size": 0.045,
+        "color": "&H00FFFFFF&",
+        "blur": 1,
+        "fall": 0.5,
+        "drift": 0.9,
+        "seed": 11,
+        "layers": 3,
+        "shape": "star",
+        "from_head": true,
+        "trail": 0.15
+      },
+      "tracks": {},
+      "clip_direction": "ltr",
+      "head": {
+        "color": "&H00FFFFFF&",
+        "size": 3.2,
+        "blur": 26,
+        "alpha": 130,
+        "window": 0.42
+      },
+      "texture": {
+        "name": "snow_specks",
+        "frames": 56,
+        "pattern": "LZ_%05d.png",
+        "scale": 1.3,
+        "fade": 0.12,
+        "aspect": 2.5,
+        "text_blur": 8.0,
+        "offset_x": 0.0,
+        "offset_y": -0.1,
+        "blur": 0.2
+      },
+      "glow": {
+        "color": "&H00FFFFFF&",
+        "blur": 14,
+        "border": 2
+      }
+    }
+  ]
+}

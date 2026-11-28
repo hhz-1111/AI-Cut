@@ -1,0 +1,184 @@
+/* 右下角分析进度小窗（组件 components/analyze/AnalysisBubble.tsx）。
+ * 多任务时一叠卡片：外框 .anb-stack 固定在右下，卡片按“活跃在前、完成在后”排序。 */
+
+.anb-stack {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 150;
+  width: 312px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: calc(100vh - 140px);
+  overflow-y: auto;
+  /* 卡片之间的空隙必须是透明的：以前卡片重阴影在 8px 缝里叠成灰带（用户截图里的灰块） */
+  background: transparent;
+}
+
+.anb {
+  flex: none;
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 13px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: #fff;
+  /* 干净白卡 + 轻阴影：重阴影（0 16px 42px .18）会在叠放的卡片缝里连成灰块 */
+  box-shadow: 0 1px 2px rgba(20, 26, 40, 0.06);
+  cursor: pointer;
+  animation: anb-in 0.2s ease;
+  transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.anb:hover {
+  transform: translateY(-1px);
+  border-color: #d5d9e2;
+  box-shadow: 0 4px 12px rgba(20, 26, 40, 0.12);
+}
+
+.anb-ico {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.anb-done .anb-ico {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.anb-failed .anb-ico {
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+}
+
+/* 排队中：amber 表示“在等”，不过早给人“快了”的错觉 */
+.anb-queued .anb-ico {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.anb-main {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.anb-main strong {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.anb-text {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--ink-3);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.anb-bar {
+  display: block;
+  height: 4px;
+  margin-top: 4px;
+  border-radius: 99px;
+  background: #eef0f4;
+  overflow: hidden;
+}
+
+.anb-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--brand);
+  transition: width 0.3s ease;
+}
+
+.anb-x {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--ink-4);
+}
+
+.anb-x:hover {
+  background: #f1f2f5;
+  color: var(--ink-2);
+}
+
+/* “还有 N 条”合并卡：不可点、不加灰色小字，用正常字色说清数量 */
+.anb-more {
+  cursor: default;
+}
+
+.anb-more:hover {
+  transform: none;
+  border-color: var(--line);
+  box-shadow: 0 1px 2px rgba(20, 26, 40, 0.06);
+}
+
+@keyframes anb-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 完成气泡 15 秒后渐隐（时长和 AnalysisBubble.tsx 的 FADE_MS 对应） */
+.anb-leave {
+  animation: anb-out 0.5s ease forwards;
+  pointer-events: none;
+}
+
+@keyframes anb-out {
+  to {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* 小窗和 toast 都停右下角：小窗在的时候把 toast 抬到卡片上方，别互相盖住。
+   （App 里 <AnalysisBubble /> 在 <ToastHost /> 前面，兄弟选择器成立）
+   每多一张卡片，toast 再抬约一张卡的高度（:has 选第 2~5 张卡）。 */
+.anb-stack ~ .toast-host {
+  bottom: 104px;
+}
+
+.anb-stack:has(> .anb:nth-child(2)) ~ .toast-host {
+  bottom: 200px;
+}
+
+.anb-stack:has(> .anb:nth-child(3)) ~ .toast-host {
+  bottom: 296px;
+}
+
+.anb-stack:has(> .anb:nth-child(4)) ~ .toast-host {
+  bottom: 392px;
+}
+
+.anb-stack:has(> .anb:nth-child(5)) ~ .toast-host {
+  bottom: 488px;
+}

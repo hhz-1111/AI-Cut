@@ -1,0 +1,162 @@
+{
+  "schema_version": "2.0",
+  "project_id": "fixture_digital_human",
+  "mode": "rework",
+  "fps": "30",
+  "duration_frames": 600,
+  "canvas": {
+    "w": 1080,
+    "h": 1920,
+    "bg": "#000000"
+  },
+  "base": {
+    "asset_id": "fixture_source",
+    "in_frame": 0,
+    "out_frame": 600,
+    "source_fps": "30"
+  },
+  "brolls": [
+    {
+      "id": "broll_001",
+      "start_frame": 0,
+      "end_frame": 120,
+      "status": "manual",
+      "confidence": 1.0,
+      "asset": {
+        "asset_id": "fixture_asset_01",
+        "src_in_frame": 0
+      },
+      "fit": {
+        "mode": "cover_crop"
+      },
+      "locked": false,
+      "semantics": {
+        "project": "fixture_project",
+        "category": "fixture_category_01",
+        "category_short": "fixture_category_01",
+        "origin": "ai"
+      }
+    },
+    {
+      "id": "broll_002",
+      "start_frame": 120,
+      "end_frame": 260,
+      "status": "manual",
+      "confidence": 1.0,
+      "asset": {
+        "asset_id": "fixture_asset_01",
+        "src_in_frame": 0
+      },
+      "fit": {
+        "mode": "cover_crop"
+      },
+      "locked": false,
+      "semantics": {
+        "project": "fixture_project",
+        "category": "fixture_category_01",
+        "category_short": "fixture_category_01",
+        "origin": "ai"
+      }
+    },
+    {
+      "id": "broll_003",
+      "start_frame": 360,
+      "end_frame": 480,
+      "status": "manual",
+      "confidence": 1.0,
+      "asset": {
+        "asset_id": "fixture_asset_01",
+        "src_in_frame": 0
+      },
+      "fit": {
+        "mode": "cover_crop"
+      },
+      "locked": false,
+      "semantics": {
+        "project": "fixture_project",
+        "category": "fixture_category_01",
+        "category_short": "fixture_category_01",
+        "origin": "ai"
+      }
+    },
+    {
+      "id": "broll_004",
+      "start_frame": 480,
+      "end_frame": 600,
+      "status": "manual",
+      "confidence": 1.0,
+      "asset": {
+        "asset_id": "fixture_asset_01",
+        "src_in_frame": 0
+      },
+      "fit": {
+        "mode": "cover_crop"
+      },
+      "locked": false,
+      "semantics": {
+        "project": "fixture_project",
+        "category": "fixture_category_01",
+        "category_short": "fixture_category_01",
+        "origin": "ai"
+      }
+    }
+  ],
+  "subtitles": {
+    "enabled": true,
+    "lines": [
+      {
+        "id": "sub_001",
+        "start_frame": 10,
+        "end_frame": 80,
+        "text": "测试字幕1"
+      },
+      {
+        "id": "sub_002",
+        "start_frame": 80,
+        "end_frame": 140,
+        "text": "测试字幕2"
+      },
+      {
+        "id": "sub_003",
+        "start_frame": 140,
+        "end_frame": 220,
+        "text": "测试字幕3"
+      },
+      {
+        "id": "sub_004",
+        "start_frame": 220,
+        "end_frame": 300,
+        "text": "测试字幕4"
+      },
+      {
+        "id": "sub_005",
+        "start_frame": 300,
+        "end_frame": 360,
+        "text": "测试字幕5"
+      },
+      {
+        "id": "sub_006",
+        "start_frame": 360,
+        "end_frame": 430,
+        "text": "测试字幕6"
+      },
+      {
+        "id": "sub_007",
+        "start_frame": 430,
+        "end_frame": 500,
+        "text": "测试字幕7"
+      },
+      {
+        "id": "sub_008",
+        "start_frame": 500,
+        "end_frame": 580,
+        "text": "测试字幕8"
+      }
+    ]
+  },
+  "audio_tracks": [],
+  "image_overlays": [],
+  "meta": {
+    "digital_task_id": "fixture_digital_task"
+  }
+}

@@ -1,0 +1,391 @@
+/* 手动编辑页（原型 05/06）与大素材选择器（原型 09）。类名统一 ed- / mp- 前缀，避免和别人撞。 */
+
+.ed-page{height:100vh;display:flex;flex-direction:column;overflow:hidden;background:#151517}
+/* 页面不滚：横幅/提示按内容高，剩下全给四区骨架 */
+.ed-content{flex:1;min-height:0;display:flex;flex-direction:column;padding:10px 14px}
+.ed-centered{min-height:60vh;display:grid;place-items:center;padding:40px 24px}
+
+/* ============ 顶栏 ============ */
+/* 60px 一屏两行内容：返回 / 项目名 / 段数字幕数 在左，保存状态 / 操作按钮在右。 */
+.ed-top{display:flex;align-items:center;gap:10px;height:60px;padding:0 14px;background:var(--surface);border-bottom:1px solid var(--line);position:relative;z-index:30;flex:none}
+.ed-back{display:inline-flex;align-items:center;gap:5px;color:var(--ink-2);font-size:12.5px;padding:5px 9px;border-radius:8px;margin-left:-6px}
+.ed-back:hover{background:var(--surface-3);color:var(--ink)}
+.ed-crumb{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;white-space:nowrap}
+.ed-crumb span{color:var(--ink-4)}
+.ed-top .chip{height:22px;padding:0 8px;font-size:11px}
+.ed-top .btn-sm{height:30px;padding:0 10px;font-size:12px;border-radius:8px}
+.ed-top .btn-sm svg{width:14px;height:14px}
+.ed-icon-btn{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:var(--ink-3);background:var(--surface-2);border:1px solid var(--line)}
+.ed-icon-btn:hover:not(:disabled){background:var(--surface-3);border-color:var(--line-hover);color:var(--ink)}
+.ed-icon-btn:disabled{opacity:.4;cursor:not-allowed}
+.ed-save{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink-3);white-space:nowrap}
+.ed-save .dot{width:6px;height:6px;border-radius:50%;background:var(--green)}
+.ed-save.dirty{color:var(--brand-strong)}
+.ed-save.dirty .dot{background:var(--brand)}
+.ed-save.failed{font:inherit;font-size:11.5px;color:var(--danger);background:none;border:0;padding:0;cursor:pointer}
+.ed-save.failed .dot{background:var(--danger)}
+.ed-save.failed:hover{text-decoration:underline}
+
+/* ============ 四区骨架：左栏 / 预览 / 右栏 / 时间轴 ============ */
+/* 列宽和时间轴高由 EditorLayout 写成 --ed-left-w / --ed-right-w / --ed-dock-h（拖分隔条改）。 */
+.ed-layout{flex:1;min-height:0;display:grid;
+  grid-template-columns:var(--ed-left-w) 6px minmax(0,1fr) 6px var(--ed-right-w);
+  grid-template-rows:minmax(0,1fr) 6px var(--ed-dock-h)}
+.ed-slot{min-width:0;min-height:0;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.ed-slot-left{grid-area:1/1}
+.ed-slot-stage{grid-area:1/3}
+.ed-slot-panel{grid-area:1/5}
+.ed-slot-dock{grid-area:3/1/4/6}
+/* 左栏：区间列表吃满整列，列表自己滚 */
+.ed-slot-left>.ed-seg-list{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.ed-seg-scroll{flex:1;min-height:0;overflow:auto;padding:0 6px 6px}
+/* 中栏：预览卡片按内容收窄，和播放条同宽、整组居中（照主图，别留左右大黑边） */
+.ed-stage-wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;width:fit-content;max-width:100%;margin:0 auto}
+.ed-stage-wrap>.ed-stage{flex:1;min-height:0}
+/* 右栏：面板撑满（不再 sticky） */
+.ed-slot-panel>.ed-panel{flex:1}
+/* 底部：时间轴卡片吃满 Dock 高度 */
+.ed-slot-dock>.ed-tl-card{flex:1;min-height:0;display:flex;flex-direction:column}
+.ed-slot-dock .ed-tl-main{flex:1;min-height:0}
+/* 分隔条：平时透明，悬停/拖动才亮，不占视觉 */
+.ed-split{position:relative;z-index:5;touch-action:none}
+.ed-split::after{content:"";position:absolute;background:transparent;transition:background .15s}
+.ed-split-x{cursor:col-resize}
+.ed-split-x::after{inset:0 2px}
+.ed-split-x.left{grid-area:1/2}
+.ed-split-x.right{grid-area:1/4}
+.ed-split-y{grid-area:2/1/3/6;cursor:row-resize}
+.ed-split-y::after{inset:2px 0}
+.ed-split:hover::after,.ed-split:active::after{background:var(--brand)}
+.ed-banner{display:flex;align-items:center;gap:10px;padding:12px 14px;margin-bottom:16px;border-radius:12px;background:var(--warn-tint);border:1px solid var(--brand-line);color:var(--danger);font-size:12.5px}
+.ed-banner>span{flex:1;min-width:0}
+.ed-banner-close{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;color:inherit;flex:none}
+.ed-banner-close:hover{background:rgba(194,60,28,.08)}
+.ed-notice{display:flex;align-items:center;gap:10px;padding:12px 14px;margin-bottom:16px;border-radius:12px;background:var(--blue-soft);border:1px solid var(--blue-line);color:var(--blue);font-size:12.5px}
+.ed-notice>span{flex:1;min-width:0}
+.ed-notice .btn{color:var(--blue)}
+.ed-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-1)}
+
+/* ============ 成片预览（唯一播放器） ============ */
+/* 画面周围一律纯黑：带色底等于给画面上色（源码注释原话）。卡片宽度按内容收，居中。 */
+.ed-stage{background:#000;border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;gap:20px;align-items:center;justify-content:center;width:fit-content;max-width:100%;min-height:300px;position:relative;overflow:hidden}
+.ed-stage-empty{flex-direction:column;justify-content:center;gap:10px;color:#8f96a5;font-size:12.5px}
+.ed-cmp-item{display:flex;flex-direction:column;gap:7px;align-items:center;flex:none}
+/* 成片是最终输出，也是唯一画面：加一圈品牌色描边，一眼看到重点 */
+.ed-cmp-item.composite .ed-phone{width:280px;border-color:rgba(255,90,54,.5);box-shadow:0 18px 44px rgba(0,0,0,.5),0 0 0 1px rgba(255,90,54,.35),0 0 34px rgba(255,90,54,.12)}
+.ed-cmp-item.composite .ed-cmp-label{color:#f0a08a}
+.ed-composite-sub{pointer-events:none}
+.ed-tex-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+.ed-phone{position:relative;width:146px;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#252833;box-shadow:0 18px 44px rgba(0,0,0,.48);border:1px solid rgba(255,255,255,.12);cursor:pointer}
+.ed-phone-keep{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#8f96a5;font-size:11px;background:#191a20;cursor:default}
+/* 缺素材的提示盖在源片上：半透明才能看见底下还在播的原片（声音从主视频出） */
+.ed-phone-keep.ed-phone-layer{background:rgba(25,26,32,.82)}
+.ed-phone-time{position:absolute;right:8px;bottom:8px;z-index:2;font-size:10px;color:#fff;background:rgba(17,18,20,.6);border-radius:5px;padding:2px 6px;backdrop-filter:blur(3px);font-variant-numeric:tabular-nums}
+.ed-phone-video{width:100%;height:100%;object-fit:cover;display:block}
+.ed-phone-layer{position:absolute;inset:0}
+/* 已进入空镜段：底层源片立刻隐藏，交给 poster/b-roll 顶住。
+   只在 b-roll 解码好后才切换的写法会在换源那一帧露出源片旧画面（用户报的漏一帧）。 */
+.ed-phone-base-hidden{visibility:hidden}
+/* 成片预览两层视频：源片常驻底层，b-roll 等真能画了才盖上，换源瞬间不露手机底框。
+   不能用 opacity 过渡：过渡那 120ms 里源片会透出来，正是用户看到的"空镜开头/空镜之间闪一帧原片"。 */
+.ed-phone-broll{opacity:0;pointer-events:none}
+.ed-phone-broll.ready{opacity:1}
+/* b-roll 没解码好/正在换源：用素材首帧缩略图顶住，绝不露出底下的原片帧。
+   poster 也瞬间切，不做淡出，避免源片在过渡里透出来。 */
+.ed-phone-poster{pointer-events:none;background-color:#111;background-size:cover;background-position:center;z-index:1;opacity:1}
+.ed-phone-poster.ready{opacity:0}
+/* 提前预热的 b-roll：留在 DOM 里让它下载/解码，不可见也不挡点击 */
+.ed-tag{position:absolute;left:8px;top:8px;z-index:2;font-size:10px;font-weight:700;color:#fff;background:rgba(17,18,20,.55);border:1px solid rgba(255,255,255,.18);border-radius:6px;padding:3px 7px;backdrop-filter:blur(4px)}
+.ed-tag.on{background:var(--brand);border-color:var(--brand)}
+/* 成片预览右上角「动画生成中…」：绝对定位、不挡点击，也不改布局 */
+.ed-fx-pending{position:absolute;right:8px;top:8px;z-index:5;font-size:10px;font-weight:600;color:#ffd8cc;background:rgba(17,18,20,.62);border:1px solid rgba(255,90,54,.45);border-radius:6px;padding:3px 7px;backdrop-filter:blur(4px);pointer-events:none}
+.ed-play{position:absolute;inset:0;margin:auto;z-index:2;width:42px;height:42px;border:0;padding:0;border-radius:50%;background:rgba(255,255,255,.9);color:#14151a;display:grid;place-items:center}
+.ed-play:hover{background:var(--surface)}
+.ed-cmp-label{color:#8f96a5;font-size:10.5px;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 信息区定宽、不抢满剩余空间，真正居中的是「预览 + 信息」这一组（只留一个播放器后要居中放大） */
+.ed-stage-info{display:flex;flex-direction:column;gap:12px;min-width:0;flex:0 1 360px}
+.ed-tag-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ed-stage-info h3{color:#fff;font-size:18px;font-weight:600;letter-spacing:-.01em}
+.ed-stage-info p{color:#8f96a5;font-size:12.5px;line-height:1.6;max-width:430px}
+.ed-stage-info .ed-script{color:#c2c7d1;font-size:13px;line-height:1.7;padding-left:12px;border-left:2px solid var(--brand)}
+.ed-stage-controls{display:flex;align-items:center;gap:10px;margin-top:2px;flex-wrap:wrap}
+.ed-sc-time{color:#9aa1af;font-size:11.5px;font-variant-numeric:tabular-nums}
+
+/* ============ 播放条（全项目唯一播放按钮） ============ */
+.ed-player{flex:none;height:46px;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px}
+.ed-player-btn{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:var(--ink-3);background:transparent;flex:none}
+.ed-player-btn:hover{background:var(--surface-3);color:var(--ink)}
+.ed-player-play{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#f5f5f7;color:#16171a;flex:none}
+.ed-player-play:hover{background:#fff}
+.ed-player-tc{display:flex;align-items:center;gap:5px;height:30px;padding:0 8px;border-radius:8px;font-size:12px;color:var(--ink-4);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ed-player-tc:hover{background:var(--surface-3)}
+.ed-player-tc b{color:var(--ink-2);font-weight:600}
+.ed-player-tc-input{width:132px;height:30px;padding:0 8px;border-radius:8px;border:1px solid var(--brand-line);background:var(--surface);color:var(--ink);font-size:12px;font-variant-numeric:tabular-nums;outline:none}
+/* 画质下拉在播放条里单独一套外观，不依赖时间轴工具条那份样式 */
+.ed-player .ed-tl-quality{height:28px;padding:0 8px;border-radius:8px;border:1px solid transparent;background:var(--surface-3);color:var(--ink-2);font-size:11.5px;line-height:26px;cursor:pointer;outline:none}
+.ed-player .ed-tl-quality:hover{border-color:var(--line-hover);color:var(--ink)}
+
+/* 时间条相关样式在 styles/timeline.css（TimelineStrip 自己 import）。 */
+
+/* ============ 区间列表 ============ */
+/* 一行只留三样：缩略图 / 素材名 / 空镜标签；秒数和状态进 hover title，操作进右键菜单。 */
+.ed-seg-list{padding:6px}
+.ed-seg-head{display:flex;align-items:center;justify-content:space-between;padding:10px 10px 6px}
+.ed-seg-head h3{font-size:13px;font-weight:600}
+.ed-seg-head span{font-size:11px;color:var(--ink-3)}
+.ed-seg-row{display:flex;align-items:center;gap:9px;padding:5px 7px;border-radius:10px;cursor:pointer;border:1px solid transparent;transition:.15s}
+.ed-seg-row:hover{background:var(--surface-2);border-color:var(--line-2)}
+.ed-seg-row.sel{background:var(--brand-tint);border-color:var(--brand-line)}
+.ed-th{width:38px;height:38px;border-radius:8px;flex:none;background-size:cover;background-position:50% 50%;background-color:var(--surface-4);border:1px solid rgba(255,255,255,.06)}
+/* 名字太长才压缩（min-width:0 + ellipsis）；短名字后面紧跟标签，不推到行尾 */
+.ed-seg-name{flex:0 1 auto;min-width:0;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ed-seg-row .chip{flex:none;height:22px;padding:0 8px;font-size:11px;line-height:22px;max-width:150px;overflow:hidden;text-overflow:ellipsis;display:inline-block}
+.ed-op{display:inline-flex;align-items:center;gap:3px;font-size:11px;color:var(--ink-2);font-weight:600;white-space:nowrap;padding:4px 7px;border-radius:7px;border:1px solid transparent;opacity:.8;transition:.15s}
+.ed-op:hover:not(:disabled){background:var(--surface-3);border-color:var(--line-2);color:var(--ink)}
+.ed-op.on{color:var(--brand-strong);background:var(--brand-soft);border-color:var(--brand-line);opacity:1}
+.ed-op:disabled{opacity:.35;cursor:not-allowed}
+.ed-seg-row.skip{background:var(--surface-2);opacity:.72}
+.ed-seg-row.skip.sel{background:var(--surface-3);border-color:var(--line-2)}
+.ed-seg-row.skip .ed-th{filter:grayscale(1)}
+.ed-seg-row.skip .ed-seg-name{color:var(--ink-2)}
+.ed-seg-row.skip .chip{background:var(--surface-4);color:var(--ink-3)}
+.ed-seg-row.missing{background:var(--amber-tint);border-color:var(--amber-line)}
+/* 审核态：缩略图左上角小圆点，未看是空心、已通过是对勾；绝对定位，不占行内空间。 */
+.ed-seg-row .ed-th{position:relative}
+.ed-seg-review{position:absolute;left:-4px;top:-4px;width:15px;height:15px;padding:0;border-radius:50%;border:1px solid var(--line-hover);background:var(--surface);color:transparent;display:grid;place-items:center;font-size:9.5px;line-height:1;transition:.15s}
+.ed-seg-review:hover{border-color:var(--brand);background:var(--surface-3)}
+.ed-seg-review.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.ed-seg-head .ed-seg-review-count{font-variant-numeric:tabular-nums;cursor:help}
+.ed-seg-head .ed-seg-review-count.done{color:var(--brand)}
+.ed-status{font-size:10px;background:var(--surface-4);color:var(--ink-2)}
+.ed-status.ai{background:var(--blue-soft);color:var(--blue)}
+.ed-status.adjusted{background:var(--amber-soft);color:var(--amber)}
+.ed-status.manual{background:var(--brand-soft);color:var(--brand-strong)}
+.ed-status.merged{background:var(--blue-soft);color:var(--blue)}
+.ed-status.kept{background:var(--surface-4);color:var(--ink-3)}
+.ed-status.warn{background:var(--amber-soft);color:var(--amber)}
+
+/* ============ 区间右键菜单 ============ */
+.ed-seg-menu{position:fixed;z-index:1000;min-width:170px;padding:5px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 18px 44px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:1px}
+.ed-seg-menu-item{display:flex;align-items:center;gap:7px;height:30px;padding:0 9px;border-radius:7px;font-size:12px;color:var(--ink-2);text-align:left;white-space:nowrap}
+.ed-seg-menu-item:hover:not(:disabled){background:var(--surface-3);color:var(--ink)}
+.ed-seg-menu-item.danger{color:var(--danger)}
+.ed-seg-menu-item.danger:hover{background:var(--warn-tint)}
+.ed-seg-menu-item:disabled{opacity:.4;cursor:not-allowed}
+.ed-keep-hint{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:9px;background:var(--surface-3);border:1px solid var(--line-2);color:var(--ink-2);font-size:11.5px;line-height:1.5}
+.ed-keep-hint.warn{background:var(--amber-tint);border-color:var(--amber-line);color:var(--amber)}
+.ed-keep-hint>span{flex:1;min-width:0}
+.ed-keep-hint .btn{flex:none}
+
+/* ============ 底部操作条 ============ */
+.ed-foot{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-1);position:sticky;bottom:16px;flex-wrap:wrap}
+.ed-foot-info{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-3);white-space:nowrap}
+.ed-foot-info b{color:var(--ink);font-weight:600}
+.ed-foot .spacer{flex:1}
+
+/* ============ 右侧素材面板 ============ */
+/* 面板竖向撑满右栏：tabs 固定 + body 内滚 + 底部操作固定（面板高度确定，body 才有滚动区）。 */
+.ed-panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-1);overflow:hidden;display:flex;flex-direction:column;min-height:0}
+.ed-tabs{display:flex;gap:4px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--surface);flex:none}
+.ed-tabs button{flex:1;height:34px;border-radius:9px;font-size:12.5px;font-weight:600;color:var(--ink-3);display:flex;align-items:center;justify-content:center;gap:6px}
+.ed-tabs button.on{background:var(--surface-3);color:var(--ink)}
+.ed-tabs .n{font-size:10.5px;background:var(--brand-soft);color:var(--danger);border-radius:99px;padding:1px 6px}
+.ed-panel-body{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1 1 auto;min-height:0;overflow:auto}
+.ed-panel-title{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ed-panel-title h3{font-size:13.5px;font-weight:600}
+/* ui.css 的 .searchbox 带 flex:1，在确定高度的面板里会被拉高；这里靠更高优先级钉回 34px。 */
+.ed-panel-body .ed-panel-search{height:34px;flex:0 0 34px}
+.ed-rec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:2px}
+.ed-rec-head>span{font-size:10.5px;font-weight:600;color:var(--ink-3);letter-spacing:.04em}
+.ed-rec-head button{font-size:10.5px;color:var(--brand);font-weight:600}
+.ed-mat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ed-mat{position:relative;display:flex;flex-direction:column;text-align:left;border-radius:10px;overflow:hidden;border:2px solid transparent;background:var(--surface-4);cursor:pointer;transition:.15s;padding:0}
+.ed-mat:hover{border-color:var(--line-hover);box-shadow:var(--shadow-1)}
+.ed-mat.on{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand-soft)}
+.ed-mat-thumb{display:block;aspect-ratio:1/1;background-size:cover;background-position:50% 50%;background-color:var(--surface-4);position:relative}
+.ed-mat-body{display:flex;flex-direction:column;gap:1px;padding:7px 8px 8px;background:var(--surface);width:100%}
+.ed-mat-body strong{font-size:10.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.ed-mat-body small{font-size:10px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.ed-mat-check{position:absolute;right:6px;top:6px;width:18px;height:18px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.ed-mat-flag{position:absolute;left:5px;bottom:44px;max-width:calc(100% - 12px);font-size:10px;font-weight:700;color:#fff;background:rgba(17,18,22,.62);border-radius:5px;padding:2px 5px;backdrop-filter:blur(3px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ed-mat-rec{border-color:var(--brand-line);background:var(--brand-tint)}
+.ed-mat-rec .ed-mat-thumb{aspect-ratio:4/3}
+/* 说明贴到底部，素材不满一屏时留白不会挤在中间。 */
+.ed-panel-foot{flex:none;margin-top:auto;padding:10px 11px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line-2);display:flex;gap:8px;align-items:flex-start;color:var(--ink-3);font-size:11px;line-height:1.5}
+.ed-panel-foot svg{margin-top:1px;color:var(--ink-4);flex:none}
+.ed-panel-actions{flex:none;display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--line);background:var(--surface-2);margin-top:auto}
+.ed-panel-actions .btn{flex:1}
+.ed-panel-empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 10px;text-align:center;color:var(--ink-3);font-size:12px}
+.ed-inline-error{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:9px;background:var(--warn-tint);border:1px solid var(--brand-line);color:var(--danger);font-size:11.5px}
+.ed-inline-error span{flex:1;min-width:0}
+
+/* ============ 字幕面板（原型 06） ============ */
+/* 竖向：head / 子页切换 / 子页内容 / 保存条。子页内容自己滚，保存条始终露在外面。 */
+.ed-sub-panel{padding:10px 14px 12px;gap:6px;overflow:hidden}
+.ed-sub-seg{display:flex;gap:4px;padding:3px;border-radius:10px;background:var(--surface-3);flex:none}
+.ed-sub-seg button{flex:1;height:30px;border-radius:8px;font-size:12px;font-weight:600;color:var(--ink-3);display:flex;align-items:center;justify-content:center;gap:6px;transition:.15s}
+.ed-sub-seg button.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-1)}
+.ed-sub-view{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:auto}
+.ed-sub-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 0 2px;flex-wrap:wrap;flex:none}
+.ed-sub-title{display:flex;align-items:center;gap:2px;min-width:0}
+.ed-sub-title strong{font-size:13.5px}
+.ed-switch{width:38px;height:22px;border-radius:99px;background:var(--surface-4);position:relative;flex:none;transition:.15s}
+.ed-switch::after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:var(--surface);top:3px;left:3px;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:.15s}
+.ed-switch.on{background:var(--brand)}
+.ed-switch.on::after{left:19px}
+.ed-sub-head-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
+.ed-srt-confirm{flex-basis:100%;display:flex;align-items:center;gap:6px;justify-content:flex-end;flex-wrap:wrap;padding-top:2px}
+.ed-srt-confirm-text{font-size:10.5px;color:var(--ink-3);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.ed-sub-list{display:flex;flex-direction:column;gap:7px;flex:1 1 auto;min-height:0;overflow:auto;padding-right:2px}
+.ed-sub-row{display:flex;gap:10px;padding:8px;border-radius:11px;background:var(--surface-2);border:1px solid var(--line-2);cursor:pointer;position:relative}
+.ed-sub-row:hover{border-color:var(--line-hover)}
+.ed-sub-row.active{background:var(--brand-tint);border-color:var(--brand-line)}
+.ed-sub-row.active::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--brand)}
+.ed-sub-row.active .ed-sub-time b{color:var(--brand-strong)}
+.ed-sub-row:focus-within{background:var(--surface);border-color:var(--brand-line);box-shadow:0 0 0 3px var(--brand-soft)}
+.ed-sub-time{width:74px;flex:none;display:flex;flex-direction:column;gap:3px;justify-content:center;font-size:10px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.ed-sub-time b{font-size:10.5px;color:var(--ink-2);font-weight:600}
+.ed-sub-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.ed-sub-text input{width:100%;height:30px;padding:0 8px;border-radius:7px;border:1px solid transparent;background:var(--surface);font-size:12px;outline:none}
+.ed-sub-text input:focus{border-color:var(--brand-line)}
+.ed-sub-text textarea{width:100%;min-height:30px;max-height:74px;padding:5px 8px;border-radius:7px;border:1px solid transparent;background:var(--surface);font-size:12px;line-height:1.35;outline:none;resize:vertical;font-family:inherit;white-space:pre-wrap}
+.ed-sub-text textarea:focus{border-color:var(--brand-line)}
+.ed-nudge{display:flex;gap:4px;align-items:center;font-size:10px;color:var(--ink-4)}
+.ed-nudge button{font-size:10px;padding:1px 5px;border-radius:4px;background:var(--surface-4);color:var(--ink-2)}
+.ed-nudge button:hover{background:var(--surface-4)}
+.ed-nudge button:disabled{opacity:.5;cursor:not-allowed}
+.ed-sub-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ed-sub-ops{display:flex;align-items:center;gap:3px;margin-left:auto}
+.ed-sub-ops .ed-op{font-size:10px;padding:2px 6px;opacity:.9}
+.ed-op.danger:hover:not(:disabled){background:var(--warn-tint);border-color:var(--brand-line);color:var(--danger)}
+.ed-sub-foot{display:flex;align-items:center;gap:8px;margin-top:0;padding-top:10px;border-top:1px solid var(--line-2);flex:none}
+.ed-sub-foot .muted{margin-right:auto}
+.ed-sub-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;flex:1 1 auto;padding:26px 16px;border:1px dashed var(--line);border-radius:12px;background:var(--surface-2);color:var(--ink-3);font-size:12px;text-align:center}
+
+/* ============ 导出结果弹层 ============ */
+.ed-confirm-text{font-size:12.5px;color:var(--ink-2);line-height:1.7}
+
+/* ============ 大素材选择器（原型 09） ============ */
+.mp-overlay{position:fixed;inset:0;z-index:120;background:rgba(17,18,22,.55);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:20px}
+.mp-picker{width:min(1100px,100%);height:min(780px,92vh);display:flex;flex-direction:column;background:var(--surface);border-radius:20px;overflow:hidden;box-shadow:0 34px 100px rgba(0,0,0,.4)}
+.mp-head{display:flex;align-items:center;gap:14px;padding:16px 22px;border-bottom:1px solid var(--line);flex:none}
+.mp-head h3{font-size:17px;font-weight:700}
+.mp-head p{font-size:11.5px;color:var(--ink-3);margin-top:2px}
+.mp-meta{display:flex;gap:6px;flex-wrap:wrap}
+.mp-body{flex:1;display:grid;grid-template-columns:224px minmax(0,1fr) 292px;grid-template-rows:minmax(0,1fr);min-height:0;overflow:hidden}
+.mp-filters{padding:16px;border-right:1px solid var(--line);overflow:auto}
+.mp-filters h5{font-size:10.5px;letter-spacing:.08em;color:var(--ink-4);margin:14px 0 8px;text-transform:uppercase}
+.mp-filters h5:first-child{margin-top:0}
+.mp-cat{display:flex;align-items:center;gap:8px;width:100%;padding:7px 9px;border-radius:8px;font-size:12px;color:var(--ink-2);text-align:left}
+.mp-cat:hover{background:var(--surface-3)}
+.mp-cat.on{background:var(--brand-tint);color:var(--danger);font-weight:600}
+.mp-cat .cnt{margin-left:auto;font-size:10px;color:var(--ink-4)}
+.mp-switch{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--ink-2);padding:6px 0;width:100%;text-align:left}
+.mp-switch .sw{width:32px;height:18px;border-radius:99px;background:var(--surface-4);position:relative;flex:none;transition:.15s}
+.mp-switch .sw::after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:var(--surface);top:3px;left:3px;box-shadow:0 1px 2px rgba(0,0,0,.15);transition:.15s}
+.mp-switch.on .sw{background:var(--brand)}
+.mp-switch.on .sw::after{left:17px}
+.mp-main{display:flex;flex-direction:column;min-width:0}
+.mp-searchbar{display:flex;align-items:center;gap:8px;padding:14px 18px 10px;border-bottom:1px solid var(--line-2)}
+.mp-searchbar .searchbox{height:34px;min-width:0}
+.mp-chip{height:30px;padding:0 10px;border-radius:8px;background:var(--surface);border:1px solid var(--line);font-size:11.5px;color:var(--ink-2);white-space:nowrap}
+.mp-chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.mp-scroll{overflow:auto;padding:14px 18px 20px}
+.mp-rec-label{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;color:var(--brand);letter-spacing:.04em;margin-bottom:9px}
+.mp-rec-label span{font-weight:400;color:var(--ink-3);letter-spacing:0}
+.mp-rec-label.plain{color:var(--ink-3);margin-top:6px}
+.mp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mp-more{grid-column:1/-1;display:flex;justify-content:center;padding:14px 0 2px}
+.mp-detail{border-left:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:11px;min-height:0;max-height:100%;align-self:stretch;overflow:hidden}
+.mp-detail-scroll{display:flex;flex-direction:column;gap:11px;min-height:0;flex:1 1 0;overflow:auto}
+.mp-video{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;background:#111;display:block}
+.mp-detail h4{font-size:12.5px;word-break:break-all}
+.mp-kv{display:flex;flex-wrap:wrap;gap:5px}
+.mp-kv span{font-size:10px;color:var(--ink-2);background:var(--surface-3);border-radius:6px;padding:3px 7px}
+.mp-use{font-size:10.5px;color:var(--ink-3);display:flex;gap:5px;align-items:flex-start;line-height:1.5}
+.mp-use svg{margin-top:1px;flex:none}
+.mp-use.ok{color:var(--green)}
+.mp-use.warn{color:var(--amber)}
+.mp-detail-empty{margin:auto;color:var(--ink-4);font-size:12px;text-align:center}
+.mp-detail-foot{margin-top:auto;padding-top:10px;flex:none;background:var(--surface);border-top:1px solid var(--line-2)}
+.mp-detail-foot .btn{width:100%}
+
+/* ============ 响应式 ============ */
+/* 预览手机按预览区实际高度缩放（矮屏、顶栏下面有横幅时都不被裁）：
+   预览区是 grid 单元，尺寸确定，所以做成尺寸容器，手机用 cqh 算；112 = 播放条 46 + 间距 8
+   + 卡片内边距 36 + 「成片·原片画面」说明行 22。533 = 300 宽竖屏 9:16 的高度上限。 */
+.ed-slot-stage{container-type:size}
+.ed-cmp-item.composite .ed-phone{width:auto;height:402px}
+.ed-cmp-item.composite .ed-phone{height:min(calc(100cqh - 112px), 533px)}
+@media (max-width:760px){
+  /* 再窄就放不下「手机 + 信息」并排：信息整行落到预览下方 */
+  .ed-stage{flex-wrap:wrap}
+  .ed-stage-info{flex-basis:100%}
+}
+@media (max-width:760px){
+  /* 再窄就放不下「手机 + 信息」并排：信息整行落到预览下方 */
+  .ed-stage{flex-wrap:wrap}
+  .ed-stage-info{flex-basis:100%}
+  .ed-cmp-item.composite .ed-phone{height:min(var(--ed-phone-h), 360px)}
+}
+@media (max-width:900px){
+  .mp-body{grid-template-columns:1fr;overflow:auto}
+  .mp-filters,.mp-detail{border:0}
+  .mp-detail{display:none}
+  .mp-searchbar{flex-wrap:wrap}
+}
+
+/* JASSUB 字幕预览层（叠在成片预览手机里；不拦鼠标，尺寸跟手机走） */
+.ed-ass-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}
+
+/* ============ 深色下覆盖跨页通用组件（ui.css） ============ */
+/* ui.css 是全局浅色组件库；编辑页顶栏和内容区是深色，这里只覆盖编辑页范围内的几样。
+   弹窗层（导出/历史/素材选择器）在 .ed-content 外面，配色保持原样 —— 导出角标链一行不动。 */
+.ed-page>.ed-top .btn,
+.ed-page>.ed-content .btn{background:var(--surface-2);border-color:var(--line);color:var(--ink)}
+.ed-page>.ed-top .btn:hover,
+.ed-page>.ed-content .btn:hover{border-color:var(--line-hover);box-shadow:none}
+.ed-page>.ed-top .btn:disabled,
+.ed-page>.ed-top .btn:disabled:hover,
+.ed-page>.ed-content .btn:disabled,
+.ed-page>.ed-content .btn:disabled:hover{background:var(--surface-3);border-color:var(--line);color:var(--ink-4)}
+.ed-page>.ed-top .btn-ghost,
+.ed-page>.ed-content .btn-ghost{background:transparent;border-color:transparent;color:var(--ink-2)}
+.ed-page>.ed-top .btn-ghost:hover,
+.ed-page>.ed-content .btn-ghost:hover{background:var(--surface-3);color:var(--ink)}
+.ed-page>.ed-top .btn-dark,
+.ed-page>.ed-content .btn-dark{background:var(--surface-4);border-color:var(--line);color:var(--ink)}
+.ed-page>.ed-top .btn-dark:hover,
+.ed-page>.ed-content .btn-dark:hover{background:var(--surface-3);border-color:var(--line-hover)}
+/* 标签：白底灰标的默认样式在深色下必须换；空镜状态标再单独压一遍，别被通用规则盖掉 */
+.ed-page>.ed-top .chip,
+.ed-page>.ed-content .chip{background:var(--surface-3);color:var(--ink-2)}
+.ed-page>.ed-top .chip-c1,
+.ed-page>.ed-content .chip-c1{background:var(--blue-soft);color:var(--blue)}
+.ed-page>.ed-top .chip-c2,
+.ed-page>.ed-content .chip-c2{background:var(--violet-soft);color:var(--violet)}
+.ed-page>.ed-top .chip-c3,
+.ed-page>.ed-content .chip-c3{background:var(--green-soft);color:var(--green)}
+.ed-page>.ed-top .chip-c4,
+.ed-page>.ed-content .chip-c4{background:var(--amber-soft);color:var(--amber)}
+.ed-page>.ed-top .chip-c5,
+.ed-page>.ed-content .chip-c5,
+.ed-page>.ed-top .chip-live,
+.ed-page>.ed-content .chip-live{background:var(--brand-soft);color:var(--brand-strong)}
+.ed-page>.ed-content .chip.ed-status{background:var(--surface-4);color:var(--ink-2)}
+.ed-page>.ed-content .chip.ed-status.ai{background:var(--blue-soft);color:var(--blue)}
+.ed-page>.ed-content .chip.ed-status.adjusted{background:var(--amber-soft);color:var(--amber)}
+.ed-page>.ed-content .chip.ed-status.manual{background:var(--brand-soft);color:var(--brand-strong)}
+.ed-page>.ed-content .chip.ed-status.merged{background:var(--blue-soft);color:var(--blue)}
+.ed-page>.ed-content .chip.ed-status.kept{background:var(--surface-4);color:var(--ink-3)}
+.ed-page>.ed-content .chip.ed-status.warn{background:var(--amber-soft);color:var(--amber)}
+.ed-page>.ed-content .tip{background:var(--surface-2);border-color:var(--line-2);color:var(--ink-3)}
+.ed-page>.ed-content .searchbox{background:var(--surface-2);border-color:var(--line)}
+.ed-page>.ed-content .select,
+.ed-page>.ed-content .select-mini{background:var(--surface-2);border-color:var(--line)}
+
+
+
+
+/* 字幕多选（时间轴框选）时样式页顶部的轻提示：只说明会一起应用，不展开长篇 */
+.ed-style-multi{margin:0;align-self:flex-start;padding:5px 9px;border-radius:8px;background:var(--surface-3);color:var(--ink-2);font-size:11.5px;line-height:1.5}

@@ -1,0 +1,12 @@
+/* 历史版本弹窗列表。 */
+
+.ed-history-list{display:flex;flex-direction:column;gap:6px;max-height:420px;overflow:auto;padding-right:2px}
+.ed-history-row{display:flex;align-items:center;gap:10px;width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);text-align:left;cursor:pointer}
+.ed-history-row:hover:not(:disabled){border-color:var(--brand-line);background:var(--surface)}
+.ed-history-row.current{border-color:var(--brand-line);background:var(--brand-tint);cursor:default}
+.ed-history-row:disabled{opacity:.75;cursor:default}
+.ed-history-version{font-size:12px;font-weight:600;color:var(--ink)}
+.ed-history-time{font-size:11px;color:var(--ink-3);margin-left:auto;font-variant-numeric:tabular-nums}
+.ed-history-current{font-size:10px;color:var(--brand-strong);background:var(--brand-soft);border-radius:6px;padding:2px 6px}
+.ed-history-action{font-size:10px;color:var(--ink-4)}
+.ed-history-empty{font-size:12px;color:var(--ink-3);padding:18px 4px;text-align:center;line-height:1.7}

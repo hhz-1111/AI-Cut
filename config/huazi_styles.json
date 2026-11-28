@@ -1,0 +1,846 @@
+{
+  "version": 1,
+  "note": "花字样式表。参数全部来自剪映效果包，没有一个是调参调出来的：蓝底红底取自 effect.prefab 的 effectTextParam + xshader/effect.frag；黄底金取自 effectStyle.json（黄底那段是脚本从文件直接搬的，没有手抄）。唯一标定的是“参数单位到像素”的换算比例，见 workspace/reports/huazi/ 下两份验收文档。",
+  "styles": [
+    {
+      "id": "blue_red",
+      "name": "蓝底红底",
+      "kind": "sdf",
+      "font": "特黑体",
+      "sdf": {
+        "unit_ratio": 1.006,
+        "offset_ratio": 1.021,
+        "note": "unit_ratio：1 个 SDF 距离单位 = 字号 × 1.006 像素；offset_ratio：1 个位移单位 = 字号 × 1.021 像素。位移的 y 轴在剪映里朝上，所以渲染时 y 要取反。",
+        "layers": [
+          {
+            "scale": 0.14,
+            "offset": [
+              0.0,
+              -0.1
+            ],
+            "color": "#0921B0",
+            "outline_scale": 0.144,
+            "outline_color": "#000000"
+          },
+          {
+            "scale": 0.11,
+            "offset": [
+              0.0,
+              -0.055
+            ],
+            "color": "#F81A2D",
+            "outline_scale": 0.114,
+            "outline_color": "#000000"
+          },
+          {
+            "scale": 0.026,
+            "offset": [
+              0.0088,
+              -0.0029
+            ],
+            "color": "#000000",
+            "outline_scale": 0.026,
+            "outline_color": "#000000",
+            "blur_ratio": 0.006,
+            "note": "黑色是**压在文字下面的偏移阴影**（3D 挤压感），不是均匀描边。按用户要求再外扩、再模糊一次：外扩 0.026（约 4.4px）、模糊 1.0px（blur_ratio=1.0/字号）、偏移沿用 (0.0088,-0.0029)。注意这层要**同时**填 scale 和 outline_scale，可见范围由 outline_scale 决定。数值和验收见 SDF_ACCEPTANCE.md 第 6 节。"
+          },
+          {
+            "scale": 0.0,
+            "offset": [
+              0.0,
+              0.0
+            ],
+            "color": "#F8F8FC",
+            "outline_scale": 0.006,
+            "outline_color": "#000000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "yellow",
+      "name": "黄底金",
+      "kind": "textstyle",
+      "font": "特黑体",
+      "textstyle": {
+        "units": {
+          "font_px": 166.8,
+          "stroke_ratio": 1.07,
+          "distance_ratio": 0.0096,
+          "feather_ratio": 1.01,
+          "shift_px": [
+            -0.1,
+            -0.7
+          ],
+          "gradient_span": 1.646,
+          "gradient_offset": -0.006
+        },
+        "fill": {
+          "render_type": "solid",
+          "solid": [
+            0.9921568632125854,
+            0.9450980424880981,
+            0.5882353186607361
+          ],
+          "gradient": {
+            "color": [
+              [
+                0.9803921580314636,
+                0.8666666746139526,
+                0.03529411926865578
+              ],
+              [
+                0.9019607901573181,
+                0.5647059082984924,
+                0.027450980618596077
+              ],
+              [
+                1.0,
+                0.9843137264251709,
+                0.10588235408067703
+              ]
+            ],
+            "percent": [
+              0.14948049899751106,
+              0.7937962354811947,
+              0.45835241807245575
+            ],
+            "angle": 407.0
+          },
+          "texture": {
+            "path": "1709626486807.jpg",
+            "alpha": 0.3855509930346386,
+            "angle": -68.0,
+            "scale": 1.1226615446159638
+          }
+        },
+        "strokes": [
+          {
+            "alpha": 1.0,
+            "distance": 0.0,
+            "angle": 0.0,
+            "feather": 0.0,
+            "width": 0.05845080805759804,
+            "content": {
+              "render_type": "solid",
+              "solid": [
+                0.42352941632270813,
+                0.0,
+                0.01568627543747425
+              ],
+              "gradient": {
+                "color": [
+                  [
+                    1.0,
+                    1.0,
+                    1.0
+                  ],
+                  [
+                    0.686274528503418,
+                    0.686274528503418,
+                    0.686274528503418
+                  ]
+                ],
+                "percent": [
+                  0.0,
+                  1.0
+                ],
+                "angle": 90.0
+              },
+              "texture": {
+                "path": "",
+                "alpha": 1.0,
+                "angle": 90.0,
+                "scale": 1.0
+              }
+            }
+          }
+        ],
+        "shadows": [
+          {
+            "alpha": 1.0,
+            "distance": 2.7311197916666665,
+            "angle": -74.67153033088235,
+            "feather": 0.0,
+            "width": 0.0,
+            "content": {
+              "render_type": "solid",
+              "solid": [
+                0.42352941632270813,
+                0.0,
+                0.01568627543747425
+              ],
+              "gradient": {
+                "color": [
+                  [
+                    1.0,
+                    1.0,
+                    1.0
+                  ],
+                  [
+                    0.686274528503418,
+                    0.686274528503418,
+                    0.686274528503418
+                  ]
+                ],
+                "percent": [
+                  0.0,
+                  1.0
+                ],
+                "angle": 90.0
+              },
+              "texture": {
+                "path": "",
+                "alpha": 1.0,
+                "angle": 90.0,
+                "scale": 1.0
+              }
+            }
+          },
+          {
+            "alpha": 1.0,
+            "distance": 7.324649586397058,
+            "angle": -86.25473920036765,
+            "feather": 0.0,
+            "width": 0.0,
+            "content": {
+              "render_type": "solid",
+              "solid": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "gradient": {
+                "color": [
+                  [
+                    1.0,
+                    1.0,
+                    1.0
+                  ],
+                  [
+                    0.686274528503418,
+                    0.686274528503418,
+                    0.686274528503418
+                  ]
+                ],
+                "percent": [
+                  0.0,
+                  1.0
+                ],
+                "angle": 90.0
+              },
+              "texture": {
+                "path": "",
+                "alpha": 1.0,
+                "angle": 90.0,
+                "scale": 1.0
+              }
+            }
+          },
+          {
+            "alpha": 1.0,
+            "distance": 4.2512063419117645,
+            "angle": -84.59395105698529,
+            "feather": 0.06615792866625814,
+            "width": 0.0,
+            "content": {
+              "render_type": "solid",
+              "solid": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "gradient": {
+                "color": [
+                  [
+                    1.0,
+                    1.0,
+                    1.0
+                  ],
+                  [
+                    0.686274528503418,
+                    0.686274528503418,
+                    0.686274528503418
+                  ]
+                ],
+                "percent": [
+                  0.0,
+                  1.0
+                ],
+                "angle": 90.0
+              },
+              "texture": {
+                "path": "",
+                "alpha": 1.0,
+                "angle": 90.0,
+                "scale": 1.0
+              }
+            }
+          },
+          {
+            "alpha": 1.0,
+            "distance": 4.0,
+            "angle": -85.0,
+            "feather": 0.07166666666666667,
+            "width": 0.0,
+            "content": {
+              "render_type": "solid",
+              "solid": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "gradient": {
+                "color": [
+                  [
+                    1.0,
+                    1.0,
+                    1.0
+                  ],
+                  [
+                    0.686274528503418,
+                    0.686274528503418,
+                    0.686274528503418
+                  ]
+                ],
+                "percent": [
+                  0.0,
+                  1.0
+                ],
+                "angle": 90.0
+              },
+              "texture": {
+                "path": "",
+                "alpha": 1.0,
+                "angle": 90.0,
+                "scale": 1.0
+              }
+            }
+          },
+          {
+            "alpha": 0.9,
+            "distance": 4.0,
+            "angle": -85.0,
+            "feather": 0.09082845052083331,
+            "width": 0.0,
+            "content": {
+              "render_type": "solid",
+              "solid": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "gradient": {
+                "color": [
+                  [
+                    1.0,
+                    1.0,
+                    1.0
+                  ],
+                  [
+                    0.686274528503418,
+                    0.686274528503418,
+                    0.686274528503418
+                  ]
+                ],
+                "percent": [
+                  0.0,
+                  1.0
+                ],
+                "angle": 90.0
+              },
+              "texture": {
+                "path": "",
+                "alpha": 1.0,
+                "angle": 90.0,
+                "scale": 1.0
+              }
+            }
+          },
+          {
+            "alpha": 0.9,
+            "distance": 4.0,
+            "angle": -85.0,
+            "feather": 0.09698677810968137,
+            "width": 0.0,
+            "content": {
+              "render_type": "solid",
+              "solid": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "gradient": {
+                "color": [
+                  [
+                    1.0,
+                    1.0,
+                    1.0
+                  ],
+                  [
+                    0.686274528503418,
+                    0.686274528503418,
+                    0.686274528503418
+                  ]
+                ],
+                "percent": [
+                  0.0,
+                  1.0
+                ],
+                "angle": 90.0
+              },
+              "texture": {
+                "path": "",
+                "alpha": 1.0,
+                "angle": 90.0,
+                "scale": 1.0
+              }
+            }
+          },
+          {
+            "alpha": 0.9,
+            "distance": 4.0,
+            "angle": -84.51691750919117,
+            "feather": 0.10728700725081697,
+            "width": 0.0,
+            "content": {
+              "render_type": "solid",
+              "solid": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "gradient": {
+                "color": [
+                  [
+                    1.0,
+                    1.0,
+                    1.0
+                  ],
+                  [
+                    0.686274528503418,
+                    0.686274528503418,
+                    0.686274528503418
+                  ]
+                ],
+                "percent": [
+                  0.0,
+                  1.0
+                ],
+                "angle": 90.0
+              },
+              "texture": {
+                "path": "",
+                "alpha": 1.0,
+                "angle": 90.0,
+                "scale": 1.0
+              }
+            }
+          }
+        ],
+        "inner_shadows": [
+          {
+            "alpha": 0.8,
+            "distance": 5.0,
+            "angle": -29.0,
+            "feather": 0.0016666666666666666,
+            "width": 0.0,
+            "content": {
+              "render_type": "gradient",
+              "solid": [
+                1.0,
+                0.886274516582489,
+                0.22745098173618317
+              ],
+              "gradient": {
+                "color": [
+                  [
+                    1.0,
+                    0.886274516582489,
+                    0.22745098173618317
+                  ],
+                  [
+                    1.0,
+                    0.95686274766922,
+                    0.062745101749897
+                  ],
+                  [
+                    1.0,
+                    0.658823549747467,
+                    0.05882352963089943
+                  ]
+                ],
+                "percent": [
+                  0.10779780835176991,
+                  0.49850706927544247,
+                  0.7716140071902655
+                ],
+                "angle": 89.0
+              },
+              "texture": {
+                "path": "",
+                "alpha": 1.0,
+                "angle": 90.0,
+                "scale": 1.0
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "red3d",
+      "name": "土酷红色立体渐变",
+      "kind": "sdf",
+      "font": "特黑体",
+      "note": "剪映资源 id 6927160144425913615；参数由 scripts/huazi/build_style_config.py 从效果包生成（对照表见 docs/HUAZI_NEW_STYLES.md）。层已按 scale 从大到小排成「先画的在下面」。unit_ratio/offset_ratio 暂沿用蓝底标定值。",
+      "sdf": {
+        "unit_ratio": 1.006,
+        "offset_ratio": 1.021,
+        "gradient_span": 0.3,
+        "gradient_offset": 0.1,
+        "texture_offsets": [
+          [
+            0.1,
+            0.2
+          ],
+          [
+            0.45,
+            0.1
+          ],
+          [
+            0.7,
+            0.3
+          ],
+          [
+            0.2,
+            0.6
+          ]
+        ],
+        "layers": [
+          {
+            "scale": 0.044,
+            "offset": [
+              0.024,
+              -0.024
+            ],
+            "color": "#000000",
+            "smoothing": 0.0,
+            "fill": true,
+            "inner_shadow": false,
+            "texture_level": 0,
+            "gradient": {
+              "colors": [
+                "#FFFFFF"
+              ],
+              "percents": [
+                0.0
+              ],
+              "controls": [],
+              "angle": 0.0
+            }
+          },
+          {
+            "scale": 0.0,
+            "offset": [
+              0.0,
+              0.0
+            ],
+            "color": "#000000",
+            "smoothing": 0.0,
+            "fill": false,
+            "inner_shadow": false,
+            "texture_level": 0,
+            "outlines": [
+              {
+                "scale": 0.029,
+                "gradient": {
+                  "colors": [
+                    "#FFFFFF"
+                  ],
+                  "percents": [
+                    0.0
+                  ],
+                  "controls": [],
+                  "angle": 0.0
+                }
+              }
+            ]
+          },
+          {
+            "scale": 0.0,
+            "offset": [
+              0.0,
+              0.0
+            ],
+            "color": "#000000",
+            "smoothing": 0.0,
+            "fill": true,
+            "inner_shadow": false,
+            "texture_level": 0,
+            "gradient": {
+              "colors": [
+                "#EB0200"
+              ],
+              "percents": [
+                0.0
+              ],
+              "controls": [],
+              "angle": 0.0
+            }
+          },
+          {
+            "scale": 0.0,
+            "offset": [
+              0.03,
+              0.0
+            ],
+            "color": "#000000",
+            "smoothing": 0.01,
+            "fill": true,
+            "inner_shadow": true,
+            "texture_level": 1,
+            "gradient": {
+              "colors": [
+                "#FF4200",
+                "#6B0001"
+              ],
+              "percents": [
+                0.06,
+                0.53
+              ],
+              "controls": [
+                0.31
+              ],
+              "angle": -90.0
+            },
+            "texture": "huazi/huazi_red3d_gloss.png",
+            "texture_scale": 0.45,
+            "texture_rotate": -8.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "orange_crack",
+      "name": "橙黄渐变裂纹",
+      "kind": "sdf",
+      "font": "特黑体",
+      "note": "剪映资源 id 6896138254819544334；参数由 scripts/huazi/build_style_config.py 从效果包生成（对照表见 docs/HUAZI_NEW_STYLES.md）。层已按 scale 从大到小排成「先画的在下面」。unit_ratio/offset_ratio 暂沿用蓝底标定值。",
+      "sdf": {
+        "unit_ratio": 1.0,
+        "offset_ratio": 1.021,
+        "gradient_span": 0.7,
+        "gradient_offset": 0.28,
+        "texture_offsets": [
+          [
+            0.1,
+            0.0
+          ],
+          [
+            0.45,
+            0.15
+          ],
+          [
+            0.7,
+            0.05
+          ],
+          [
+            0.25,
+            -0.15
+          ]
+        ],
+        "layers": [
+          {
+            "scale": 0.1,
+            "offset": [
+              0.0,
+              -0.04
+            ],
+            "color": "#000000",
+            "smoothing": 0.06,
+            "fill": true,
+            "inner_shadow": false,
+            "texture_level": 1,
+            "gradient": {
+              "colors": [
+                "#000000"
+              ],
+              "percents": [
+                0.0
+              ],
+              "controls": [],
+              "angle": 0.0
+            },
+            "texture": "huazi/huazi_orange_crack.png"
+          },
+          {
+            "scale": 0.0,
+            "offset": [
+              0.0,
+              0.0
+            ],
+            "color": "#000000",
+            "smoothing": 0.0,
+            "fill": true,
+            "inner_shadow": false,
+            "texture_level": 3,
+            "gradient": {
+              "colors": [
+                "#FE2314",
+                "#FFEC47"
+              ],
+              "percents": [
+                0.1,
+                0.71
+              ],
+              "controls": [
+                0.88
+              ],
+              "angle": -90.0
+            },
+            "outlines": [
+              {
+                "scale": 0.055,
+                "gradient": {
+                  "colors": [
+                    "#000000"
+                  ],
+                  "percents": [
+                    0.0
+                  ],
+                  "controls": [],
+                  "angle": 0.0
+                }
+              },
+              {
+                "scale": 0.099,
+                "gradient": {
+                  "colors": [
+                    "#FFFFFF"
+                  ],
+                  "percents": [
+                    0.0
+                  ],
+                  "controls": [],
+                  "angle": 0.0
+                }
+              },
+              {
+                "scale": 0.154,
+                "gradient": {
+                  "colors": [
+                    "#000000"
+                  ],
+                  "percents": [
+                    0.0
+                  ],
+                  "controls": [],
+                  "angle": 0.0
+                }
+              }
+            ],
+            "texture": "huazi/huazi_orange_crack.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": "crack",
+      "name": "综艺-裂缝",
+      "kind": "sdf",
+      "font": "特黑体",
+      "note": "剪映资源 id 7127838730483748132；参数由 scripts/huazi/build_style_config.py 从效果包生成（对照表见 docs/HUAZI_NEW_STYLES.md）。层已按 scale 从大到小排成「先画的在下面」。unit_ratio/offset_ratio 暂沿用蓝底标定值。",
+      "sdf": {
+        "unit_ratio": 1.006,
+        "offset_ratio": 1.021,
+        "gradient_span": 0.65,
+        "gradient_offset": 0.15,
+        "texture_offsets": [
+          [
+            -0.5,
+            -0.35
+          ],
+          [
+            0.35,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            -0.2,
+            -0.35
+          ]
+        ],
+        "layers": [
+          {
+            "scale": 0.01,
+            "offset": [
+              0.085,
+              -0.085
+            ],
+            "color": "#000000",
+            "smoothing": 0.0,
+            "fill": true,
+            "inner_shadow": false,
+            "texture_level": 0,
+            "gradient": {
+              "colors": [
+                "#000000"
+              ],
+              "percents": [
+                0.0
+              ],
+              "controls": [],
+              "angle": 0.0
+            }
+          },
+          {
+            "scale": 0.0,
+            "offset": [
+              0.0,
+              0.0
+            ],
+            "color": "#000000",
+            "smoothing": 0.0,
+            "fill": true,
+            "inner_shadow": false,
+            "texture_level": 1,
+            "gradient": {
+              "colors": [
+                "#FF1200",
+                "#FFFFFF"
+              ],
+              "percents": [
+                0.0,
+                0.82
+              ],
+              "controls": [
+                0.82
+              ],
+              "angle": -90.0
+            },
+            "outlines": [
+              {
+                "scale": 0.03,
+                "gradient": {
+                  "colors": [
+                    "#000000"
+                  ],
+                  "percents": [
+                    0.0
+                  ],
+                  "controls": [],
+                  "angle": 0.0
+                }
+              }
+            ],
+            "texture": "huazi/huazi_crack_scratch.png"
+          }
+        ]
+      }
+    }
+  ]
+}

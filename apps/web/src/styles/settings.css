@@ -1,0 +1,24 @@
+/* 设置弹层：模型服务 + 各家 API key（类名前缀 set-）。 */
+
+.set-section{display:flex;flex-direction:column;gap:9px;padding:14px 0;border-top:1px solid var(--line-2)}
+.set-section:first-child{border-top:0;padding-top:0}
+.set-section-head{display:flex;align-items:center;gap:10px;font-size:13px}
+.set-section-head .set-status{margin-left:auto}
+.set-status{display:inline-flex;align-items:center;gap:7px;margin:0;font-size:12px;color:var(--ink-3)}
+.set-status-current{display:flex}
+.set-status-dot{width:7px;height:7px;border-radius:50%;background:#d6dae2;flex:none}
+.set-status-dot.ok{background:#2f9e63}
+.set-status-dot.env{background:#e0a03a}
+.set-row{display:flex;align-items:center;gap:8px}
+.set-row .input{flex:1;min-width:0;height:38px}
+.set-key-row{align-items:flex-start}
+.set-row .set-key-textarea{height:auto;min-height:86px;padding:9px 12px;line-height:1.5;resize:vertical;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px}
+.set-key-row .btn{margin-top:1px}
+.set-select{flex:1;min-width:0;height:38px;border-radius:10px;border:1px solid var(--line);background:#fff;padding:0 12px;font-size:13px;color:var(--ink);outline:none;transition:.16s ease}
+.set-select:focus{border-color:var(--brand-line);box-shadow:0 0 0 3px var(--brand-soft)}
+.set-collapse{display:flex;align-items:center;gap:10px;width:100%;padding:0;border:0;background:none;font-size:13px;color:var(--ink);cursor:pointer;text-align:left}
+.set-collapse .set-status{margin-left:auto}
+.set-collapse-state{flex:none;font-size:12px;color:var(--ink-3);font-weight:500}
+.set-collapse:hover .set-collapse-state{color:var(--brand-strong)}
+.set-collapse:focus-visible,.set-select:focus-visible{outline:2px solid var(--brand-line);outline-offset:2px}
+.set-foot-btn{margin-left:auto}

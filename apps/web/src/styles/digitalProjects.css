@@ -1,0 +1,45 @@
+/* 数字人「成片工程」：竖屏封面卡片 + 去精修 / 下载成片 / 删除。 */
+
+.dhp-panel{min-height:320px}
+.dhp-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));
+  gap:var(--space-4);align-items:start;
+}
+
+.dhp-card{
+  display:flex;flex-direction:column;gap:var(--space-2);
+  padding:var(--space-2);border:1px solid var(--line);border-radius:var(--r-md);
+  background:var(--surface);box-shadow:var(--shadow-1);min-width:0;
+}
+.dhp-card:hover{box-shadow:var(--shadow-2)}
+
+/* 数字人成片基本是 9:16 竖屏，封面也按竖屏裁，横屏素材 cover 会自动居中裁切 */
+.dhp-cover{
+  position:relative;display:block;aspect-ratio:9/16;border-radius:var(--r-sm);
+  overflow:hidden;background:#eceef2;
+}
+.dhp-cover img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.dhp-cover-fallback{
+  position:absolute;inset:0;display:grid;place-items:center;color:var(--ink-4);
+  background:linear-gradient(150deg,#ffe0d5,#fff6f2 60%,#eef3ff);
+}
+.dhp-dur{
+  position:absolute;right:6px;bottom:6px;padding:1px 6px;border-radius:6px;
+  background:rgba(0,0,0,.55);color:#fff;font-size:10.5px;font-variant-numeric:tabular-nums;
+}
+
+.dhp-body{padding:0 2px;min-width:0}
+.dhp-body h3{
+  font-size:12.5px;font-weight:600;line-height:1.4;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.dhp-meta{
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+  margin-top:2px;font-size:10.5px;color:var(--ink-3);
+}
+.dhp-meta i{width:3px;height:3px;border-radius:50%;background:var(--ink-4);flex:none}
+
+.dhp-actions{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding:0 2px}
+.dhp-actions .btn{height:28px;padding:0 8px;border-radius:7px;font-size:11.5px;gap:4px}
+.dhp-actions .btn svg{width:13px;height:13px}
+.dhp-del{margin-left:auto}

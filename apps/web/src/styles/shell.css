@@ -1,0 +1,91 @@
+/* 首页 / 素材库共用的左侧边栏外壳。侧栏走深色，和素材库自己的浅色分类栏拉开主次。 */
+.shell{display:flex;height:100vh;height:100dvh;overflow:hidden}
+
+/* ============ 侧边栏 ============ */
+.side{
+  display:flex;flex-direction:column;flex:none;width:236px;padding:18px 14px 16px;
+  color:#aeb4c0;
+  background:
+    radial-gradient(520px 220px at 18% -6%,rgba(255,90,54,.16),rgba(255,90,54,0) 70%),
+    linear-gradient(180deg,#17181f,#0f1014);
+}
+
+.side-brand{display:flex;align-items:center;gap:11px;padding:6px 8px 22px}
+.side-mark{width:34px;height:34px;display:grid;place-items:center;flex:none}
+.side-mark img{width:34px;height:34px;display:block;border-radius:11px}
+.side-brand-copy{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.side-brand-copy strong{color:#fff;font-size:16px;font-weight:700;letter-spacing:.02em}
+.side-brand-copy small{color:rgba(255,255,255,.42);font-size:11px;margin-top:2px;white-space:nowrap}
+
+.side-nav{display:flex;flex-direction:column;gap:3px}
+.side-label{padding:2px 10px 8px;font-size:10.5px;letter-spacing:.14em;color:rgba(255,255,255,.3)}
+.side-link{
+  position:relative;display:flex;align-items:center;gap:10px;height:40px;padding:0 11px;
+  border-radius:11px;font-size:13px;font-weight:500;color:#aeb4c0;transition:.16s ease;
+}
+.side-link svg{color:rgba(255,255,255,.42);transition:.16s ease}
+.side-link:hover{background:rgba(255,255,255,.06);color:#fff}
+.side-link:hover svg{color:#fff}
+.side-link.on{
+  background:rgba(255,90,54,.16);color:#fff;font-weight:600;
+  box-shadow:inset 0 0 0 1px rgba(255,90,54,.22);
+}
+.side-link.on svg{color:#ff8a63}
+.side-link.on::before{
+  content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);
+  width:3px;height:18px;border-radius:0 3px 3px 0;background:var(--brand);
+}
+.side-link-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.side-count{
+  margin-left:auto;font-size:11px;color:rgba(255,255,255,.42);font-variant-numeric:tabular-nums;
+  background:rgba(255,255,255,.07);border-radius:99px;padding:1px 7px;
+}
+.side-link.on .side-count{background:rgba(255,90,54,.24);color:#ffcbbd}
+
+/* ============ 主内容区：自己滚，侧栏不压滚动条 ============ */
+.shell-main{
+  flex:1;min-width:0;height:100%;overflow-y:auto;scrollbar-gutter:stable;
+  background:
+    radial-gradient(1000px 480px at 10% -12%,#fff 0%,rgba(255,255,255,0) 62%),
+    radial-gradient(820px 420px at 96% -4%,#fff6f2 0%,rgba(255,255,255,0) 58%),
+    var(--canvas);
+}
+.shell-inner{max-width:1040px;margin:0 auto;padding:34px 40px 64px}
+.shell-inner-wide{max-width:1320px;padding:28px 32px 56px}
+
+@media (max-width:1200px){
+  .shell-inner,.shell-inner-wide{padding:28px 28px 56px}
+}
+
+/* ≤960：侧栏收成顶部粘性条，页面照常往下滚 */
+@media (max-width:960px){
+  .shell{flex-direction:column;height:auto;min-height:100vh;overflow:visible}
+  .side{
+    position:sticky;top:0;z-index:60;width:100%;
+    flex-direction:row;align-items:center;gap:12px;padding:10px 16px;
+    background:linear-gradient(180deg,#17181f,#111216);
+  }
+  .side-brand{padding:0;flex:none}
+  .side-nav{flex-direction:row;gap:4px;margin-left:auto}
+  .side-label{display:none}
+  .side-link{height:36px;gap:7px;padding:0 11px;font-size:12.5px}
+  .side-link.on::before{display:none}
+  .side-count{display:none}
+  .shell-main{flex:1;height:auto;overflow:visible}
+  .shell-inner,.shell-inner-wide{max-width:100%;padding:24px 20px 56px}
+}
+
+@media (max-width:560px){
+  .side-brand-copy small{display:none}
+  .side-link-label{display:none}
+  .side-link{padding:0 12px}
+}
+
+/* 左下角：设置入口（AI key 填了会亮个绿点） */
+.side{display:flex;flex-direction:column}
+.side-foot{margin-top:auto;width:100%;background:transparent;border:0;cursor:pointer;
+  font:inherit;text-align:left;display:flex;align-items:center;gap:10px;padding:9px 12px;
+  border-radius:9px;color:var(--ink-2)}
+.side-foot:hover{background:#f3f5f8}
+.side-dot{margin-left:auto;width:7px;height:7px;border-radius:50%;background:#d6dae2}
+.side-dot.ok{background:#2f9e63}

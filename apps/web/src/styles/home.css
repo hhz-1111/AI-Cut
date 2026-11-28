@@ -1,0 +1,153 @@
+/* 首页：#/ 工作台。侧栏在外壳里，这里只管内容区排版。 */
+
+/* ============ 开场 ============ */
+.home-hero{position:relative;max-width:none;margin:0 0 22px;padding:38px 44px 34px;text-align:left;
+  overflow:hidden;border-radius:24px;color:var(--ink);border:1px solid var(--line);
+  box-shadow:var(--shadow-2);
+  background:
+    radial-gradient(520px 240px at 92% -18%,var(--brand-soft),transparent 64%),
+    linear-gradient(140deg,var(--surface) 0%,var(--canvas) 100%)}
+.home-hero::after{content:"";position:absolute;right:-46px;bottom:-82px;width:230px;height:230px;
+  border-radius:50%;border:1px solid var(--brand-line);opacity:.7}
+.home-hero .eyebrow{color:var(--brand);letter-spacing:.18em;font-size:11px}
+.home-hero h1{margin:14px 0 0;max-width:none;font-size:46px;line-height:1.14;
+  font-weight:700;letter-spacing:-.035em;color:var(--ink)}
+.hero-line{display:block}
+.hero-line-dim{color:var(--ink-2);font-weight:600}
+.hero-line-last{color:var(--ink-3)}
+.home-hero p.home-hero-sub{display:flex;flex-direction:column;align-items:flex-start;gap:3px;
+  max-width:none;margin:22px 0 0;font-size:14px;line-height:1.7;letter-spacing:.02em;
+  color:var(--ink-3)}
+.home-hero-sub b{position:relative;color:var(--ink);font-weight:700;letter-spacing:.02em}
+.home-hero-sub b::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;
+  border-radius:999px;background:linear-gradient(90deg,var(--brand-soft),var(--brand))}
+
+/* ============ 上传区（主操作，占满内容宽度） ============ */
+.dropzone{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:14px;min-height:236px;padding:34px;
+  border:1.5px dashed #d8dce4;border-radius:22px;background:#fff;
+  transition:.2s ease;box-shadow:var(--shadow-1);
+}
+.dropzone:hover,.dropzone.drag{border-color:var(--brand);background:#fffdfc;box-shadow:var(--shadow-2)}
+.dropzone.busy{cursor:progress;border-style:solid;border-color:var(--brand-line);background:#fffbfa}
+.dz-icon{
+  width:64px;height:64px;border-radius:20px;display:grid;place-items:center;color:var(--brand);
+  background:var(--brand-soft);border:1px solid var(--brand-line);flex:none;
+}
+.dz-icon svg{width:30px;height:30px;stroke-width:1.7}
+.dz-copy{text-align:center}
+.dz-title{font-size:18px;font-weight:600}
+.dz-link{color:var(--brand)}
+.dz-sub{color:var(--ink-3);font-size:13px;margin-top:5px}
+.dz-formats{display:flex;gap:8px;margin-top:2px}
+.dz-formats span{font-size:11px;color:var(--ink-3);background:#f4f5f7;border-radius:6px;padding:3px 7px}
+.dz-or{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);font-size:11px;color:var(--ink-4);white-space:nowrap}
+.dz-progress{width:100%;max-width:440px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.dz-file strong{display:block;font-size:14px;font-weight:600;word-break:break-all}
+.dz-file small{font-size:12px;color:var(--ink-3)}
+.dz-bar{width:100%;margin-top:2px}
+.dz-percent{font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+
+/* ============ 最近编辑 ============ */
+.home-section-head{display:flex;align-items:flex-end;justify-content:space-between;margin:42px 0 16px}
+.home-section-head h2{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.recent-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.recent{
+  border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line);
+  box-shadow:var(--shadow-1);transition:.2s ease;cursor:pointer;
+}
+.recent:hover{transform:translateY(-3px);box-shadow:var(--shadow-2);border-color:#dfe3ea}
+/* 正方形封面：配合下面的 object-fit:cover + object-position:center，显示封面帧正中间那块 */
+.recent .cover{position:relative;aspect-ratio:1/1;background-size:cover;background-position:center;background-color:#eceef2;overflow:hidden}
+.recent .cover-fallback{background:linear-gradient(150deg,#ffe0d5,#fff6f2 60%,#eef3ff)}
+.recent .cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.recent .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.45))}
+.recent .cover .dur{
+  position:absolute;right:10px;bottom:8px;z-index:2;color:#fff;font-size:10.5px;
+  background:rgba(0,0,0,.42);border-radius:6px;padding:2px 7px;backdrop-filter:blur(4px);
+}
+.recent .body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px}
+.recent .body h3{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.recent .body .row{display:flex;align-items:center;gap:6px;color:var(--ink-3);font-size:11px;flex-wrap:wrap;min-height:34px;align-content:flex-start}
+.recent .body .row .meta-item{display:inline-flex;align-items:center;gap:6px;max-width:100%}
+.recent .body .row i{width:3px;height:3px;border-radius:50%;background:var(--ink-4);flex:none}
+.recent .body .row .meta-item:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* 翻页：按钮沿用 .btn.btn-sm；只有一页时组件不渲染 */
+.recent-pager{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:18px}
+.recent-pager .pager-info{font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+
+/* ============ 右键菜单 / 工程弹窗 ============ */
+/* 菜单上面压一层透明遮罩：点外面就关，也顺手挡住卡片左键跳转 */
+.recent-menu-mask{position:fixed;inset:0;z-index:110}
+.recent-menu{
+  position:fixed;z-index:111;min-width:148px;padding:5px;border-radius:12px;background:#fff;
+  border:1px solid var(--line);box-shadow:var(--shadow-2);animation:recent-menu-in .12s ease;
+}
+.recent-menu button{display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border-radius:8px;
+  font-size:12.5px;color:var(--ink-2);text-align:left;background:none}
+.recent-menu button:hover{background:#f5f6f8;color:var(--ink)}
+.recent-menu button.danger{color:#d92d20}
+.recent-menu button.danger:hover{background:#fff2f0;color:#b42318}
+@keyframes recent-menu-in{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+
+.proj-info-name{font-size:15px;font-weight:600;word-break:break-all}
+.proj-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px 18px}
+.proj-info-grid div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.proj-info-grid dt{font-size:11px;color:var(--ink-3)}
+.proj-info-grid dd{margin:0;font-size:12.5px;color:var(--ink-2);word-break:break-all}
+.proj-delete-name{font-size:14px;font-weight:600;word-break:break-all}
+.proj-delete-note{display:flex;gap:9px;padding:11px 13px;border-radius:10px;background:#fff6f4;
+  border:1px solid #f6d3cc;color:#8a3b2c;font-size:12px;line-height:1.6}
+.proj-delete-note svg{flex:none;margin-top:1px}
+.proj-form-hint{font-size:11px;color:var(--ink-3);line-height:1.5}
+
+/* ============ 加载 / 空 / 错误 ============ */
+.home-loading{display:flex;justify-content:center;padding:44px 0}
+.home-empty{margin-top:0}
+.home-error{
+  display:flex;align-items:center;gap:10px;padding:12px 16px;
+  border-radius:12px;background:#fff7f4;border:1px solid var(--brand-line);
+  color:var(--ink-2);font-size:12.5px;
+}
+.home-error svg{color:var(--brand);flex:none}
+.home-error .btn{margin-left:auto}
+/* 上传上限是红色拦截，正文不要用灰色弱提示，避免和普通说明混在一起 */
+.home-error-strong{color:var(--brand-strong)}
+
+/* ============ 素材库概览（页面底部，弱化） ============ */
+.lib-strip{
+  display:flex;align-items:center;gap:16px;margin:36px 0 0;padding:15px 18px;
+  border-radius:16px;background:rgba(255,255,255,.66);border:1px solid var(--line);
+  transition:.18s ease;
+}
+.lib-strip:hover{background:#fff;border-color:#dfe3ea;box-shadow:var(--shadow-2)}
+.lib-strip .lsi{
+  width:42px;height:42px;border-radius:12px;background:var(--brand-soft);color:var(--brand);
+  display:grid;place-items:center;border:1px solid var(--brand-line);flex:none;
+}
+.lib-strip h3{font-size:14px}
+.lib-strip p{font-size:11.5px;color:var(--ink-3);margin-top:1px}
+.lib-strip .lsp{display:flex;gap:6px;margin-left:8px;flex-wrap:wrap}
+.lib-strip .lsp span{font-size:11.5px;color:var(--ink-2);background:#f4f5f7;border-radius:7px;padding:3px 8px}
+.lib-strip .lsp .lsp-warn{color:var(--amber);background:var(--amber-soft)}
+
+/* 侧栏占掉 236px 后内容变窄，这一段收成三列；≤960 侧栏变顶栏、内容又变宽，仍按三列。 */
+@media (max-width:1200px) and (min-width:961px){
+  .recent-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:960px){
+  .home-hero{padding:30px 30px 28px}
+  .home-hero h1{font-size:38px}
+  .dropzone{min-height:210px}
+  .recent-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .home-hero{padding:24px 20px 24px}
+  .home-hero h1{font-size:30px}
+  .home-hero p.home-hero-sub{font-size:13px;margin-top:18px}
+  .recent-grid{grid-template-columns:1fr}
+  .lib-strip{flex-wrap:wrap}
+  .dz-or{position:static;transform:none}
+}

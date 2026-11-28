@@ -1,0 +1,169 @@
+<!doctype html>
+<!--
+  snow 材质 WebGL2 手感验证页（独立调试页，不是产品预览，不进编辑器）。
+
+  人工打开：cd apps/web && npm.cmd run dev → http://127.0.0.1:5173/gl-preview.html
+  headless：scripts/bench/gl_debug_check.mjs 会读这份文件，把下面的 module script
+  替换成打好的 iife 内联 bundle，生成 workspace/reports/gl_preview/debug/harness.html。
+
+  这份 html 放在 vite root 下，但**不是** vite 的构建入口：`npm run build` 的
+  rollup 入口只有 index.html，不会把它打进 dist。别把它加进 rollupOptions.input。
+-->
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>snow WebGL2 手感验证页（调试用）</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-width: 900px;
+        background: #06080d;
+        color: #dfe6f3;
+        font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+      }
+      .layout {
+        display: flex;
+      }
+      .stage {
+        position: relative;
+        flex: none;
+        width: 540px;
+        height: 960px;
+        background: #000;
+      }
+      #preview {
+        display: block;
+        width: 540px;
+        height: 960px;
+        background: #000;
+      }
+      .hud {
+        position: absolute;
+        left: 10px;
+        top: 10px;
+        margin: 0;
+        padding: 8px 10px;
+        max-width: 285px;
+        border: 1px solid #1e2a3d;
+        border-radius: 6px;
+        background: rgba(4, 8, 16, 0.72);
+        color: #9fd7ff;
+        font: 12px / 1.55 Consolas, "Courier New", monospace;
+        white-space: pre;
+        pointer-events: none;
+      }
+      .gpu {
+        position: absolute;
+        right: 10px;
+        top: 10px;
+        max-width: 215px;
+        padding: 6px 9px;
+        border: 1px solid #1e2a3d;
+        border-radius: 6px;
+        background: rgba(4, 8, 16, 0.72);
+        color: #ffd479;
+        font: 12px / 1.45 Consolas, "Courier New", monospace;
+        text-align: right;
+        pointer-events: none;
+      }
+      .placeholder {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 48px;
+        background: radial-gradient(circle at 50% 30%, #101a2e, #05070c 70%);
+        color: #9fb3cc;
+        text-align: center;
+      }
+      .placeholder[hidden] {
+        display: none;
+      }
+      .placeholder strong {
+        color: #ffd479;
+        font-size: 18px;
+      }
+      .panel {
+        position: fixed;
+        left: 560px;
+        top: 0;
+        width: 320px;
+        height: 100vh;
+        overflow: auto;
+        padding: 14px 16px 36px;
+        border-left: 1px solid #1b2536;
+        background: #0a0f18;
+      }
+      .panel h1 {
+        margin: 0 0 4px;
+        font-size: 15px;
+      }
+      .panel .lead {
+        margin: 0 0 14px;
+        color: #7e90a8;
+        font-size: 12px;
+        line-height: 1.5;
+      }
+      .row {
+        margin-bottom: 14px;
+      }
+      .row-head {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 4px;
+        font-size: 12px;
+        color: #b7c7dd;
+      }
+      .row-head output {
+        color: #ffd479;
+        font-family: Consolas, monospace;
+      }
+      input[type="range"] {
+        width: 100%;
+        accent-color: #4aa8ff;
+      }
+      .note {
+        margin-top: 20px;
+        padding-top: 12px;
+        border-top: 1px solid #1b2536;
+        color: #7387a1;
+        font-size: 12px;
+        line-height: 1.6;
+      }
+      .note p {
+        margin: 0 0 8px;
+      }
+      .note code {
+        color: #9fd7ff;
+      }
+      .fallback-note {
+        color: #ffd479;
+        font-size: 13px;
+        line-height: 1.7;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <main class="stage">
+        <canvas id="preview" width="540" height="960"></canvas>
+        <pre id="hud" class="hud">初始化…</pre>
+        <div id="gpu" class="gpu">检测 WebGL2…</div>
+        <div id="placeholder" class="placeholder" hidden></div>
+      </main>
+      <aside id="panel" class="panel"></aside>
+    </div>
+    <pre id="metrics" hidden>pending</pre>
+    <script type="module" src="./src/preview/gl/debugPreview.ts"></script>
+  </body>
+</html>

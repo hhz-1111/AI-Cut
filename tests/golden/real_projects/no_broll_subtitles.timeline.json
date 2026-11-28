@@ -1,0 +1,65 @@
+{
+  "schema_version": "2.0",
+  "project_id": "fixture_no_broll",
+  "mode": "rework",
+  "fps": "30",
+  "duration_frames": 600,
+  "canvas": {
+    "w": 1080,
+    "h": 1920,
+    "bg": "#000000"
+  },
+  "base": {
+    "asset_id": "fixture_source",
+    "in_frame": 0,
+    "out_frame": 600,
+    "source_fps": "30"
+  },
+  "brolls": [],
+  "subtitles": {
+    "enabled": true,
+    "lines": [
+      {
+        "id": "sub_001",
+        "start_frame": 0,
+        "end_frame": 90,
+        "text": "测试字幕1"
+      },
+      {
+        "id": "sub_002",
+        "start_frame": 90,
+        "end_frame": 200,
+        "text": "测试字幕2"
+      },
+      {
+        "id": "sub_003",
+        "start_frame": 200,
+        "end_frame": 330,
+        "text": "测试字幕3"
+      },
+      {
+        "id": "sub_004",
+        "start_frame": 330,
+        "end_frame": 420,
+        "text": "测试字幕4"
+      },
+      {
+        "id": "sub_005",
+        "start_frame": 420,
+        "end_frame": 520,
+        "text": "测试字幕5"
+      },
+      {
+        "id": "sub_006",
+        "start_frame": 520,
+        "end_frame": 600,
+        "text": "测试字幕6"
+      }
+    ]
+  },
+  "audio_tracks": [],
+  "image_overlays": [],
+  "meta": {
+    "fixture": true
+  }
+}

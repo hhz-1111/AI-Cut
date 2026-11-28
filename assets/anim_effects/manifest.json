@@ -1,0 +1,29 @@
+{
+  "packs": {
+    "gold": {
+      "bytes": 3483122,
+      "effect_package_id": "7330561002922054196",
+      "frames": 213,
+      "pattern": "LZ_%05d.png",
+      "sha256": "0dc66df1086ed29aa18f032b79f6dc2dac858657c1a631bec72add23d5115729",
+      "zip": "gold.zip"
+    },
+    "gold_mask": {
+      "bytes": 182417,
+      "effect_package_id": "7330561002922054196",
+      "frames": 181,
+      "pattern": "WorldsMask_%05d.png",
+      "sha256": "b831e74495d11a38bcaa7358e98b4a0b0cdc01d7914d2970624076ffc4798897",
+      "zip": "gold_mask.zip"
+    },
+    "snow": {
+      "bytes": 1414947,
+      "effect_package_id": "7314291622525538843",
+      "frames": 86,
+      "pattern": "LZ_%05d.png",
+      "sha256": "00c2179c97d4f9662dfa3d447bc5e1a8c55a7636721403aa0778d1f547cee1fe",
+      "zip": "snow.zip"
+    }
+  },
+  "version": 1
+}

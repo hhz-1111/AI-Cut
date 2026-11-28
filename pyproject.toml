@@ -1,0 +1,48 @@
+[project]
+name = "cut-server"
+version = "0.1.10"
+description = "口播视频自动剪辑工具 —— 后端"
+requires-python = ">=3.11"
+
+# 依赖尽量少，加之前先问。
+# pydantic 必须 >=2：FastAPI 0.125 要 pydantic 2 的 TypeAdapter，
+# 装上 1.x 的话 import fastapi 直接 ImportError（踩过一次）。
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "pydantic>=2.9",
+    "python-multipart>=0.0.9",
+    # 下面三个不是"可选"：启动链路 app.py 直接 import，缺了服务起不来。
+    # 以前放在 [detect] 里是因为"只出片的人不该装 40MB 的 opencv"，
+    # 但现在的花字/特效/角标/镜头切分全都要 opencv，那个前提已经不成立。
+    "opencv-python-headless>=4.10",   # OpenCV 5 去掉了 Haar API，人脸用 YuNet 模型
+    "scenedetect>=0.6.6",              # 镜头切分（它声明依赖 opencv-python，我们用 headless 顶上）
+    "numpy>=1.26",
+    # 数字人气口 Silero VAD：只用 CPU ONNX，不引 torch
+    "onnxruntime>=1.18",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "httpx>=0.27"]
+
+[tool.pytest.ini_options]
+# 包根是 apps，所以测试里写 from server.domain... / from server.infra...
+pythonpath = ["apps"]
+testpaths = ["tests"]
+addopts = "-q --tb=short"
+markers = [
+    # 真跑 ffmpeg 的用例（黄金用例）。想跑快点：-m "not render"
+    "render: 需要 ffmpeg 真渲染，秒级",
+]
+filterwarnings = [
+    # starlette 自己的 TestClient 内部用了弃用 API，跟我们代码无关
+    "ignore::DeprecationWarning:starlette.testclient",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+ignore = ["E501"]

@@ -1,0 +1,110 @@
+/* 设计变量。数值照 workspace/design/ui-preview.html 的 :root，别自己另起一套。 */
+:root {
+  --ink: #17181c;
+  --ink-2: #454b58;
+  --ink-3: #878e9d;
+  --ink-4: #b3b9c4;
+  --line: #e8eaef;
+  --line-2: #f0f1f5;
+  --canvas: #f5f6f8;
+  --surface: #ffffff;
+  --brand: #ff5a36;
+  --brand-strong: #ef4a26;
+  --brand-soft: #fff1ec;
+  --brand-line: #ffd8cd;
+  --dark: #111216;
+  --dark-2: #1a1c22;
+  --green: #16a34a;
+  --green-soft: #eaf7ef;
+  --blue: #2f6bff;
+  --blue-soft: #eef3ff;
+  --amber: #b45309;
+  --amber-soft: #fff7e6;
+  --violet: #7c3aed;
+  --violet-soft: #f3edff;
+  --r-lg: 20px;
+  --r-md: 14px;
+  --r-sm: 10px;
+  --shadow-1: 0 1px 2px rgba(20, 26, 40, 0.05);
+  --shadow-2: 0 10px 30px rgba(20, 26, 40, 0.08);
+  --shadow-brand: 0 8px 22px rgba(255, 90, 54, 0.24);
+  --font-sans: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  /* 编辑页用到的语义色（浅色默认值；编辑页深色在 tokens 末尾的 .ed-page 作用域覆盖） */
+  --surface-2: #fafbfc;
+  --surface-3: #f2f3f6;
+  --surface-4: #eef0f4;
+  --brand-tint: #fff7f4;
+  --warn-tint: #fff5f2;
+  --amber-tint: #fffbf0;
+  --danger: #c23c1c;
+  --line-hover: #dfe3ea;
+  --amber-line: #f3dfb8;
+  --blue-line: #dbe6ff;
+  --scroll-thumb: #d7dae1;
+  --tick: #c9ced8;
+  --lane-broll: #eef0f4;
+  --lane-audio: #f7f8fa;
+  --lane-source-a: #e2e5eb;
+  --lane-source-b: #eceef2;
+  --film-tile-a: #dfe2e8;
+  --film-tile-b: #eaecf1;
+  --clip-kept: #d9dde5;
+}
+
+/* 手动精修页深色：只作用在顶栏和内容区（四区骨架 + 时间轴），
+   弹窗层（导出/历史/素材选择器）在 .ed-content 外面，配色保持原样 —— 导出角标链一行不动。
+   「重选时段」弹窗是新做的深色弹层，单独加进来（只影响 .ed-range-overlay）。 */
+.ed-page > .ed-top,
+.ed-page > .ed-content,
+.ed-range-overlay {
+  /* 必须显式给 color：body 的 color 是浅色页面算出来的深色字，光继承会变成深底深字 */
+  color: var(--ink);
+  --ink: #f5f5f7;
+  --ink-2: #c9c9cf;
+  --ink-3: #a1a1a6;
+  --ink-4: #7c7c83;
+  --line: #ffffff1f;
+  --line-2: #ffffff12;
+  --canvas: #151517;
+  --surface: #212123;
+  --brand-strong: #ff6b47;
+  --brand-soft: #3a2018;
+  --brand-line: #5e3221;
+  --green: #4ade80;
+  --green-soft: #14281c;
+  --blue: #7ba4ff;
+  --blue-soft: #1b2740;
+  --amber: #e0a03a;
+  --amber-soft: #2a2314;
+  --violet: #a78bfa;
+  --violet-soft: #241b3a;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-2: 0 10px 30px rgba(0, 0, 0, 0.55);
+  --surface-2: #1b1b1e;
+  --surface-3: #2a2a2e;
+  --surface-4: #33333a;
+  --brand-tint: #2b1712;
+  --warn-tint: #2c1a14;
+  --amber-tint: #2a2314;
+  --danger: #ff7a5c;
+  --line-hover: #ffffff26;
+  --amber-line: #4d3a1c;
+  --blue-line: #243a66;
+  --scroll-thumb: #4a4a50;
+  --tick: #ffffff33;
+  --lane-broll: #26262a;
+  --lane-audio: #1e1e21;
+  --lane-source-a: #303036;
+  --lane-source-b: #26262b;
+  --film-tile-a: #2a2a2f;
+  --film-tile-b: #303036;
+  --clip-kept: #3a3a40;
+}

@@ -1,0 +1,325 @@
+{
+  "schema_version": "2.0",
+  "project_id": "fixture_rework_8x20",
+  "mode": "rework",
+  "fps": "30",
+  "duration_frames": 1289,
+  "canvas": {
+    "w": 1080,
+    "h": 1920,
+    "bg": "#000000"
+  },
+  "base": {
+    "asset_id": "fixture_source",
+    "in_frame": 0,
+    "out_frame": 1289,
+    "source_fps": "30"
+  },
+  "brolls": [
+    {
+      "id": "broll_001",
+      "start_frame": 0,
+      "end_frame": 105,
+      "status": "manual",
+      "confidence": 1.0,
+      "asset": {
+        "asset_id": "fixture_asset_01",
+        "src_in_frame": 0
+      },
+      "fit": {
+        "mode": "cover_crop"
+      },
+      "locked": false,
+      "semantics": {
+        "project": "fixture_project",
+        "category": "fixture_category_01",
+        "category_short": "fixture_category_01",
+        "origin": "ai"
+      }
+    },
+    {
+      "id": "broll_002",
+      "start_frame": 105,
+      "end_frame": 189,
+      "status": "manual",
+      "confidence": 1.0,
+      "asset": {
+        "asset_id": "fixture_asset_02",
+        "src_in_frame": 0
+      },
+      "fit": {
+        "mode": "cover_crop"
+      },
+      "locked": false,
+      "semantics": {
+        "project": "fixture_project",
+        "category": "fixture_category_01",
+        "category_short": "fixture_category_01",
+        "origin": "ai"
+      }
+    },
+    {
+      "id": "broll_003",
+      "start_frame": 458,
+      "end_frame": 577,
+      "status": "manual",
+      "confidence": 1.0,
+      "asset": {
+        "asset_id": "fixture_asset_03",
+        "src_in_frame": 0
+      },
+      "fit": {
+        "mode": "cover_crop"
+      },
+      "locked": false,
+      "semantics": {
+        "project": "fixture_project",
+        "category": "fixture_category_02",
+        "category_short": "fixture_category_02",
+        "origin": "ai"
+      }
+    },
+    {
+      "id": "broll_004",
+      "start_frame": 596,
+      "end_frame": 705,
+      "status": "manual",
+      "confidence": 1.0,
+      "asset": {
+        "asset_id": "fixture_asset_04",
+        "src_in_frame": 0
+      },
+      "fit": {
+        "mode": "cover_crop"
+      },
+      "locked": false,
+      "semantics": {
+        "project": "fixture_project",
+        "category": "fixture_category_03",
+        "category_short": "fixture_category_03",
+        "origin": "ai"
+      }
+    },
+    {
+      "id": "broll_005",
+      "start_frame": 705,
+      "end_frame": 829,
+      "status": "manual",
+      "confidence": 1.0,
+      "asset": {
+        "asset_id": "fixture_asset_05",
+        "src_in_frame": 0
+      },
+      "fit": {
+        "mode": "cover_crop"
+      },
+      "locked": false,
+      "semantics": {
+        "project": "fixture_project",
+        "category": "fixture_category_03",
+        "category_short": "fixture_category_03",
+        "origin": "ai"
+      }
+    },
+    {
+      "id": "broll_006",
+      "start_frame": 829,
+      "end_frame": 953,
+      "status": "manual",
+      "confidence": 1.0,
+      "asset": {
+        "asset_id": "fixture_asset_06",
+        "src_in_frame": 0
+      },
+      "fit": {
+        "mode": "cover_crop"
+      },
+      "locked": false,
+      "semantics": {
+        "project": "fixture_project",
+        "category": "fixture_category_04",
+        "category_short": "fixture_category_04",
+        "origin": "ai"
+      }
+    },
+    {
+      "id": "broll_007",
+      "start_frame": 1063,
+      "end_frame": 1198,
+      "status": "manual",
+      "confidence": 1.0,
+      "asset": {
+        "asset_id": "fixture_asset_07",
+        "src_in_frame": 0
+      },
+      "fit": {
+        "mode": "cover_crop"
+      },
+      "locked": false,
+      "semantics": {
+        "project": "fixture_project",
+        "category": "fixture_category_05",
+        "category_short": "fixture_category_05",
+        "origin": "ai"
+      }
+    },
+    {
+      "id": "broll_008",
+      "start_frame": 1198,
+      "end_frame": 1289,
+      "status": "manual",
+      "confidence": 1.0,
+      "asset": {
+        "asset_id": "fixture_asset_08",
+        "src_in_frame": 0
+      },
+      "fit": {
+        "mode": "cover_crop"
+      },
+      "locked": false,
+      "semantics": {
+        "project": "fixture_project",
+        "category": "fixture_category_03",
+        "category_short": "fixture_category_03",
+        "origin": "ai"
+      }
+    }
+  ],
+  "subtitles": {
+    "enabled": true,
+    "lines": [
+      {
+        "id": "sub_001",
+        "start_frame": 1,
+        "end_frame": 22,
+        "text": "测试字幕1"
+      },
+      {
+        "id": "sub_002",
+        "start_frame": 22,
+        "end_frame": 61,
+        "text": "测试字幕2"
+      },
+      {
+        "id": "sub_003",
+        "start_frame": 61,
+        "end_frame": 103,
+        "text": "测试字幕3"
+      },
+      {
+        "id": "sub_004",
+        "start_frame": 137,
+        "end_frame": 189,
+        "text": "测试字幕4"
+      },
+      {
+        "id": "sub_005",
+        "start_frame": 260,
+        "end_frame": 300,
+        "text": "测试字幕5"
+      },
+      {
+        "id": "sub_006",
+        "start_frame": 458,
+        "end_frame": 482,
+        "text": "测试字幕6"
+      },
+      {
+        "id": "sub_007",
+        "start_frame": 482,
+        "end_frame": 531,
+        "text": "测试字幕7"
+      },
+      {
+        "id": "sub_008",
+        "start_frame": 531,
+        "end_frame": 577,
+        "text": "测试字幕8"
+      },
+      {
+        "id": "sub_009",
+        "start_frame": 606,
+        "end_frame": 639,
+        "text": "测试字幕9"
+      },
+      {
+        "id": "sub_010",
+        "start_frame": 648,
+        "end_frame": 705,
+        "text": "测试字幕10"
+      },
+      {
+        "id": "sub_011",
+        "start_frame": 706,
+        "end_frame": 760,
+        "text": "测试字幕11"
+      },
+      {
+        "id": "sub_012",
+        "start_frame": 760,
+        "end_frame": 801,
+        "text": "测试字幕12"
+      },
+      {
+        "id": "sub_013",
+        "start_frame": 801,
+        "end_frame": 829,
+        "text": "测试字幕13"
+      },
+      {
+        "id": "sub_014",
+        "start_frame": 855,
+        "end_frame": 886,
+        "text": "测试字幕14"
+      },
+      {
+        "id": "sub_015",
+        "start_frame": 886,
+        "end_frame": 916,
+        "text": "测试字幕15"
+      },
+      {
+        "id": "sub_016",
+        "start_frame": 916,
+        "end_frame": 953,
+        "text": "测试字幕16"
+      },
+      {
+        "id": "sub_017",
+        "start_frame": 1063,
+        "end_frame": 1112,
+        "text": "测试字幕17"
+      },
+      {
+        "id": "sub_018",
+        "start_frame": 1112,
+        "end_frame": 1154,
+        "text": "测试字幕18"
+      },
+      {
+        "id": "sub_019",
+        "start_frame": 1154,
+        "end_frame": 1198,
+        "text": "测试字幕19"
+      },
+      {
+        "id": "sub_020",
+        "start_frame": 1198,
+        "end_frame": 1245,
+        "text": "测试字幕20"
+      },
+      {
+        "id": "sub_021",
+        "start_frame": 1245,
+        "end_frame": 1289,
+        "text": "测试字幕21"
+      }
+    ]
+  },
+  "audio_tracks": [],
+  "image_overlays": [],
+  "meta": {
+    "fixture": true,
+    "fixture_source": "rework_8x20"
+  }
+}

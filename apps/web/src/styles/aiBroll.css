@@ -1,0 +1,45 @@
+/* 数字人 P2 AI 空镜方案弹窗 */
+
+.ai-broll-loading{display:flex;align-items:center;justify-content:center;gap:8px;
+  min-height:140px;color:var(--ink-3);font-size:12px}
+.ai-broll-empty{display:flex;flex-direction:column;align-items:center;gap:8px;
+  padding:28px 16px;text-align:center}
+.ai-broll-empty h4{margin:0;font-size:15px}
+.ai-broll-empty p{margin:0;max-width:520px;color:var(--ink-3);font-size:12px;line-height:1.6}
+.ai-broll-empty .btn{margin-top:8px}
+.ai-broll-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.ai-broll-stat{display:flex;flex-direction:column;gap:3px;padding:9px 10px;border:1px solid var(--line);
+  border-radius:var(--r-sm);background:var(--surface-2)}
+.ai-broll-stat span{font-size:10px;color:var(--ink-4)}
+.ai-broll-stat b{font-size:13px;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ai-broll-stat.warn b{color:var(--amber)}
+.ai-broll-bars{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
+.ai-broll-bar{height:12px;border-radius:99px;background:var(--green-soft);overflow:hidden;border:1px solid var(--green-line)}
+.ai-broll-bar i{display:block;height:100%;background:var(--brand);border-radius:99px}
+.ai-broll-bars span{font-size:10.5px;color:var(--ink-3);text-align:right}
+.ai-broll-warn{margin:0 0 7px;font-size:11px;color:var(--amber);line-height:1.5}
+.ai-broll-list{display:flex;flex-direction:column;gap:5px;max-height:330px;overflow:auto;
+  padding-right:2px;margin-top:4px}
+.ai-broll-row{display:grid;grid-template-columns:86px minmax(0,1fr) 130px;gap:8px;align-items:start;
+  padding:7px 8px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface)}
+.ai-broll-time{font-size:10.5px;color:var(--danger);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ai-broll-copy{min-width:0}
+.ai-broll-copy p{margin:0;font-size:11.5px;line-height:1.45;color:var(--ink-2)}
+.ai-broll-copy small{display:block;margin-top:2px;font-size:10px;color:var(--ink-4)}
+.ai-broll-copy .ai-broll-reason{margin:3px 0 0;font-size:10.5px;line-height:1.45;
+  color:var(--ink-4)}
+.ai-broll-row code{font-size:9.5px;color:var(--ink-4);word-break:break-all;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ai-broll-warnings{margin:8px 0 0;padding:8px 12px 8px 26px;background:var(--amber-soft);
+  border:1px solid var(--amber-line);border-radius:var(--r-sm);color:var(--amber);font-size:10.5px}
+.ai-broll-warnings li{margin:2px 0}
+.ai-broll-error{margin:8px 0 0;color:var(--danger);font-size:11px}
+.ai-broll-foot{display:flex;align-items:center;gap:10px;justify-content:space-between;
+  margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:10.5px;color:var(--ink-4)}
+.ai-broll-foot-actions{display:flex;align-items:center;gap:7px;flex:none}
+@media (max-width:760px){
+  .ai-broll-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ai-broll-row{grid-template-columns:78px minmax(0,1fr)}
+  .ai-broll-row code{display:none}
+  .ai-broll-foot{align-items:flex-start;flex-direction:column}
+}

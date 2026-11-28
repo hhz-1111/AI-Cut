@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# 虚拟环境（每个人自己装）
+.venv/
+
+# 本地运行产物：工程、素材、成片、临时验证文件
+# ⚠️ 必须锚定在仓库根：之前写成 `workspace/`，把 apps/web/src/pages/Workspace 也忽略了
+/workspace/
+/.scratch/
+# 无头浏览器调试时被误建在仓库根的 Edge profile（几十 MB 垃圾，不能进版本库）
+/_debug_profile/
+
+# 打包产物（构建机本地产物，不进版本库）
+/packaging/stage/
+/packaging/cache/
+/packaging/out/
+/packaging/dist/
+
+# 本地配置（含各人自己的路径，不进版本库；样板见 config.example.json）
+config/app.json
+# 量测出来的字幕样式（每台机子量的片子可能不同；样板见 config/style.example.json）
+config/style.json
+# 从剪映草稿导出的样式（一人一份，含各自的路径和字体，不进版本库）
+config/styles/
+
+# 编辑器
+.vscode/
+.idea/

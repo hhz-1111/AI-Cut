@@ -1,0 +1,388 @@
+{
+  "schema_version": "2.0",
+  "project_id": "fixture_rework_9x27",
+  "mode": "rework",
+  "fps": "30",
+  "duration_frames": 1193,
+  "canvas": {
+    "w": 1080,
+    "h": 1920,
+    "bg": "#000000"
+  },
+  "base": {
+    "asset_id": "fixture_source",
+    "in_frame": 0,
+    "out_frame": 1193,
+    "source_fps": "30"
+  },
+  "brolls": [
+    {
+      "id": "broll_001",
+      "start_frame": 0,
+      "end_frame": 123,
+      "status": "manual",
+      "confidence": 1.0,
+      "asset": {
+        "asset_id": "fixture_asset_01",
+        "src_in_frame": 0
+      },
+      "fit": {
+        "mode": "cover_crop"
+      },
+      "locked": false,
+      "semantics": {
+        "project": "fixture_project",
+        "category": "fixture_category_01",
+        "category_short": "fixture_category_01",
+        "origin": "ai"
+      }
+    },
+    {
+      "id": "broll_002",
+      "start_frame": 123,
+      "end_frame": 245,
+      "status": "manual",
+      "confidence": 1.0,
+      "asset": {
+        "asset_id": "fixture_asset_02",
+        "src_in_frame": 0
+      },
+      "fit": {
+        "mode": "cover_crop"
+      },
+      "locked": false,
+      "semantics": {
+        "project": "fixture_project",
+        "category": "fixture_category_02",
+        "category_short": "fixture_category_02",
+        "origin": "ai"
+      }
+    },
+    {
+      "id": "broll_003",
+      "start_frame": 245,
+      "end_frame": 368,
+      "status": "manual",
+      "confidence": 1.0,
+      "asset": {
+        "asset_id": "fixture_asset_03",
+        "src_in_frame": 0
+      },
+      "fit": {
+        "mode": "cover_crop"
+      },
+      "locked": false,
+      "semantics": {
+        "project": "fixture_project",
+        "category": "fixture_category_03",
+        "category_short": "fixture_category_03",
+        "origin": "ai"
+      }
+    },
+    {
+      "id": "broll_004",
+      "start_frame": 368,
+      "end_frame": 490,
+      "status": "manual",
+      "confidence": 1.0,
+      "asset": {
+        "asset_id": "fixture_asset_04",
+        "src_in_frame": 0
+      },
+      "fit": {
+        "mode": "cover_crop"
+      },
+      "locked": false,
+      "semantics": {
+        "project": "fixture_project",
+        "category": "fixture_category_02",
+        "category_short": "fixture_category_02",
+        "origin": "ai"
+      }
+    },
+    {
+      "id": "broll_005",
+      "start_frame": 490,
+      "end_frame": 613,
+      "status": "manual",
+      "confidence": 1.0,
+      "asset": {
+        "asset_id": "fixture_asset_05",
+        "src_in_frame": 0
+      },
+      "fit": {
+        "mode": "cover_crop"
+      },
+      "locked": false,
+      "semantics": {
+        "project": "fixture_project",
+        "category": "fixture_category_02",
+        "category_short": "fixture_category_02",
+        "origin": "ai"
+      }
+    },
+    {
+      "id": "broll_006",
+      "start_frame": 613,
+      "end_frame": 735,
+      "status": "manual",
+      "confidence": 1.0,
+      "asset": {
+        "asset_id": "fixture_asset_06",
+        "src_in_frame": 0
+      },
+      "fit": {
+        "mode": "cover_crop"
+      },
+      "locked": false,
+      "semantics": {
+        "project": "fixture_project",
+        "category": "fixture_category_01",
+        "category_short": "fixture_category_01",
+        "origin": "ai"
+      }
+    },
+    {
+      "id": "broll_007",
+      "start_frame": 735,
+      "end_frame": 858,
+      "status": "manual",
+      "confidence": 1.0,
+      "asset": {
+        "asset_id": "fixture_asset_07",
+        "src_in_frame": 0
+      },
+      "fit": {
+        "mode": "cover_crop"
+      },
+      "locked": false,
+      "semantics": {
+        "project": "fixture_project",
+        "category": "fixture_category_04",
+        "category_short": "fixture_category_04",
+        "origin": "ai"
+      }
+    },
+    {
+      "id": "broll_008",
+      "start_frame": 967,
+      "end_frame": 1079,
+      "status": "manual",
+      "confidence": 1.0,
+      "asset": {
+        "asset_id": "fixture_asset_08",
+        "src_in_frame": 0
+      },
+      "fit": {
+        "mode": "cover_crop"
+      },
+      "locked": false,
+      "semantics": {
+        "project": "fixture_project",
+        "category": "fixture_category_05",
+        "category_short": "fixture_category_05",
+        "origin": "ai"
+      }
+    },
+    {
+      "id": "broll_009",
+      "start_frame": 1079,
+      "end_frame": 1193,
+      "status": "manual",
+      "confidence": 1.0,
+      "asset": {
+        "asset_id": "fixture_asset_09",
+        "src_in_frame": 0
+      },
+      "fit": {
+        "mode": "cover_crop"
+      },
+      "locked": false,
+      "semantics": {
+        "project": "fixture_project",
+        "category": "fixture_category_01",
+        "category_short": "fixture_category_01",
+        "origin": "ai"
+      }
+    }
+  ],
+  "subtitles": {
+    "enabled": true,
+    "lines": [
+      {
+        "id": "sub_001",
+        "start_frame": 0,
+        "end_frame": 21,
+        "text": "测试字幕1"
+      },
+      {
+        "id": "sub_002",
+        "start_frame": 21,
+        "end_frame": 57,
+        "text": "测试字幕2"
+      },
+      {
+        "id": "sub_003",
+        "start_frame": 57,
+        "end_frame": 77,
+        "text": "测试字幕3"
+      },
+      {
+        "id": "sub_004",
+        "start_frame": 77,
+        "end_frame": 114,
+        "text": "测试字幕4"
+      },
+      {
+        "id": "sub_005",
+        "start_frame": 114,
+        "end_frame": 156,
+        "text": "测试字幕5"
+      },
+      {
+        "id": "sub_006",
+        "start_frame": 156,
+        "end_frame": 208,
+        "text": "测试字幕6"
+      },
+      {
+        "id": "sub_007",
+        "start_frame": 208,
+        "end_frame": 232,
+        "text": "测试字幕7"
+      },
+      {
+        "id": "sub_008",
+        "start_frame": 232,
+        "end_frame": 256,
+        "text": "测试字幕8"
+      },
+      {
+        "id": "sub_009",
+        "start_frame": 256,
+        "end_frame": 296,
+        "text": "测试字幕9"
+      },
+      {
+        "id": "sub_010",
+        "start_frame": 296,
+        "end_frame": 330,
+        "text": "测试字幕10"
+      },
+      {
+        "id": "sub_011",
+        "start_frame": 330,
+        "end_frame": 382,
+        "text": "测试字幕11"
+      },
+      {
+        "id": "sub_012",
+        "start_frame": 382,
+        "end_frame": 437,
+        "text": "测试字幕12"
+      },
+      {
+        "id": "sub_013",
+        "start_frame": 437,
+        "end_frame": 483,
+        "text": "测试字幕13"
+      },
+      {
+        "id": "sub_014",
+        "start_frame": 483,
+        "end_frame": 538,
+        "text": "测试字幕14"
+      },
+      {
+        "id": "sub_015",
+        "start_frame": 538,
+        "end_frame": 581,
+        "text": "测试字幕15"
+      },
+      {
+        "id": "sub_016",
+        "start_frame": 581,
+        "end_frame": 609,
+        "text": "测试字幕16"
+      },
+      {
+        "id": "sub_017",
+        "start_frame": 609,
+        "end_frame": 648,
+        "text": "测试字幕17"
+      },
+      {
+        "id": "sub_018",
+        "start_frame": 648,
+        "end_frame": 699,
+        "text": "测试字幕18"
+      },
+      {
+        "id": "sub_019",
+        "start_frame": 699,
+        "end_frame": 761,
+        "text": "测试字幕19"
+      },
+      {
+        "id": "sub_020",
+        "start_frame": 761,
+        "end_frame": 771,
+        "text": "测试字幕20"
+      },
+      {
+        "id": "sub_021",
+        "start_frame": 771,
+        "end_frame": 813,
+        "text": "测试字幕21"
+      },
+      {
+        "id": "sub_022",
+        "start_frame": 813,
+        "end_frame": 858,
+        "text": "测试字幕22"
+      },
+      {
+        "id": "sub_023",
+        "start_frame": 880,
+        "end_frame": 920,
+        "text": "测试字幕23"
+      },
+      {
+        "id": "sub_024",
+        "start_frame": 967,
+        "end_frame": 1021,
+        "text": "测试字幕24"
+      },
+      {
+        "id": "sub_025",
+        "start_frame": 1021,
+        "end_frame": 1056,
+        "text": "测试字幕25"
+      },
+      {
+        "id": "sub_026",
+        "start_frame": 1056,
+        "end_frame": 1103,
+        "text": "测试字幕26"
+      },
+      {
+        "id": "sub_027",
+        "start_frame": 1103,
+        "end_frame": 1146,
+        "text": "测试字幕27"
+      },
+      {
+        "id": "sub_028",
+        "start_frame": 1146,
+        "end_frame": 1193,
+        "text": "测试字幕28"
+      }
+    ]
+  },
+  "audio_tracks": [],
+  "image_overlays": [],
+  "meta": {
+    "fixture": true,
+    "fixture_source": "rework_9x27"
+  }
+}
